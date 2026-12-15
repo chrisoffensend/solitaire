@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Spider">
-<meta name="theme-color" content="#2a1f33">
+<meta name="apple-mobile-web-app-title" content="Solitaire">
+<meta name="theme-color" content="#1b5e34">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Spider Solitaire</title>
+<title>Solitaire</title>
 <style>
 :root,[data-skin="dusk"]{ /* default table: aubergine felt, marigold backs, ivory faces; one screen, tableau fills the middle */
   color-scheme:dark;
@@ -26,7 +26,11 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:manipulation}
-body{background:radial-gradient(120% 80% at 50% 30%,var(--table-lit),var(--table) 70%) var(--table);color:var(--text);font:500 15px/1.3 var(--body);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* The table is a fixed, full-screen box with a flat colour. iPadOS 26 and later blur the top of a Home Screen web app
+   unless such a box sits at the top edge; the soft glow is drawn on a layer inside it. */
+.felt{position:fixed;left:0;top:0;right:0;bottom:0;background-color:var(--table)}
+.felt::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,var(--table-lit),var(--table) 70%)}
+body{background:var(--table);color:var(--text);font:500 15px/1.3 var(--body);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -47,7 +51,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div class="felt"><div class="app" id="app">
 
 <style>
 .app{height:100%;max-width:1100px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}
@@ -275,7 +279,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
 </div>
 
-</div>
+</div></div>
 <script>
 (function(){
 'use strict';
@@ -539,11 +543,11 @@ function setSound(on,keep){
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){snd.armed=true;if(snd.on&&!live()&&snd.ctx&&ev!=='pointerdown')kick(snd.ctx);},true);});
 
 /* ---------- themes: saved on this device ---------- */
-var TKEY='spider.theme.v1',theme='dusk';
-var THEMES=[['dusk','Dusk','Aubergine and marigold'],['classic','Classic','Green felt, blue backs'],['princeton','Princeton','Orange and black'],['hbs','Harvard Business School','Crimson'],['ohio','Ohio State','Scarlet and gray']];
+var TKEY='spider.theme.v1',theme='classic';
+var THEMES=[['classic','Classic','Green felt, blue backs'],['dusk','Dusk','Aubergine and marigold'],['princeton','Princeton','Orange and black'],['hbs','Harvard Business School','Crimson'],['ohio','Ohio State','Scarlet and gray']];
 function hiRgb(){return getComputedStyle(document.documentElement).getPropertyValue('--hi-rgb').trim()||'233,170,43';}
 function applyTheme(id){
-  if(!THEMES.some(function(t){return t[0]===id;}))id='dusk';
+  if(!THEMES.some(function(t){return t[0]===id;}))id='classic';
   theme=id;document.documentElement.setAttribute('data-skin',id);
   var m=document.querySelector('meta[name="theme-color"]');
   if(m)m.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--table').trim());
@@ -553,7 +557,7 @@ function renderThemes(){
     return '<button type="button" data-skin-id="'+t[0]+'" aria-pressed="'+(t[0]===theme)+'"><span class="pv" data-skin="'+t[0]+'"><i class="back"></i><i class="pf"></i></span><span class="nm"><b>'+t[1]+'</b><span>'+t[2]+'</span></span></button>';
   }).join('');
 }
-try{applyTheme(localStorage.getItem(TKEY)||'dusk');}catch(e){applyTheme('dusk');}
+try{applyTheme(localStorage.getItem(TKEY)||'classic');}catch(e){applyTheme('classic');}
 /* suit colours: two (red and black) or four (diamonds blue, clubs green); shared by every game */
 var UKEY='spider.suits.v1',suits='4';
 function applySuits(v){
