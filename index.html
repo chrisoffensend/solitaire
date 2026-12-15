@@ -114,7 +114,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tableau{flex:1;min-height:0;display:grid;grid-template-columns:repeat(10,1fr);gap:var(--gap);touch-action:none;position:relative}
 .col{position:relative;min-width:0}
 .col::before{content:"";position:absolute;left:calc(50% - var(--cw)/2);width:var(--cw);top:0;height:var(--ch);border:1px dashed var(--line);border-radius:calc(var(--cw)*.1)}
-.col.hint-dest::before{border:2px solid rgb(var(--hi-rgb))}
+.col.hint-dest::before{border:2px solid rgb(var(--hi-rgb));background:rgba(var(--hi-rgb),.25);animation:slotPulse .8s ease-in-out 2}
 .card{position:absolute;left:calc(50% - var(--cw)/2);width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.1);will-change:transform}
 .card.up{background:var(--face);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 -1px 3px rgba(0,0,0,.25);cursor:grab}
 .card.up.locked{background:var(--face-dim);cursor:default}
@@ -131,7 +131,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .big .card .top{padding:calc(var(--cw)*.02) calc(var(--cw)*.09) 0}
 .big .card .pip{top:calc(var(--fs)*1.2);bottom:2%;display:grid;place-items:center;font-size:calc(var(--cw)*.8)}
 .card.drag{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.45);cursor:grabbing}
-.card.hint,.card.hint-dest{box-shadow:0 0 0 2px rgb(var(--hi-rgb)),0 0 10px 2px rgba(var(--hi-rgb),.6)}
+.card.hint,.card.hint-dest{background:#f6dc8a;background:color-mix(in srgb,rgb(var(--hi-rgb)) 48%,var(--face));box-shadow:0 0 0 3px rgb(var(--hi-rgb)),0 0 12px 3px rgba(var(--hi-rgb),.65);animation:hintPulse .8s ease-in-out 2}
+@keyframes hintPulse{0%,100%{background:color-mix(in srgb,rgb(var(--hi-rgb)) 22%,var(--face));box-shadow:0 0 0 2px rgb(var(--hi-rgb)),0 0 6px 1px rgba(var(--hi-rgb),.4)}50%{background:color-mix(in srgb,rgb(var(--hi-rgb)) 72%,var(--face));box-shadow:0 0 0 4px rgb(var(--hi-rgb)),0 0 20px 7px rgba(var(--hi-rgb),.9)}}
+@keyframes slotPulse{0%,100%{background:rgba(var(--hi-rgb),.1)}50%{background:rgba(var(--hi-rgb),.4)}}
 .card .cover{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
 .card.gone{pointer-events:none}
 .card.fly{position:fixed;left:0;top:0;z-index:30;pointer-events:none;transform-origin:0 0;cursor:default}
@@ -151,7 +153,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card.g.shake{animation:gno .28s}
 @keyframes gno{50%{filter:brightness(.6)}}
 .gslot{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border:1px dashed var(--line);border-radius:calc(var(--cw)*.1);display:grid;place-items:center;color:var(--muted);font:600 calc(var(--cw)*.36)/1 var(--display);opacity:.85}
-.gslot.hint,.gslot.hint-dest{border:2px solid rgb(var(--hi-rgb));opacity:1}
+.gslot.hint,.gslot.hint-dest{border:2px solid rgb(var(--hi-rgb));opacity:1;background:rgba(var(--hi-rgb),.25);animation:slotPulse .8s ease-in-out 2}
 .gnote{position:absolute;transform:translate(-100%,-50%);font-size:12px;line-height:1.25;color:var(--muted);white-space:pre;text-align:right;pointer-events:none}
 </style>
 <div class="board" id="board" aria-label="Table" hidden></div>
