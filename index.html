@@ -243,6 +243,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #suitTabs button{flex-direction:column;gap:6px;padding:10px 6px}
 .panel #suitTabs .chip{display:flex;gap:3px;background:#f8f4ea;border-radius:5px;padding:3px 8px;font-size:17px;line-height:1}
 #suitTabs .chip i{font-style:normal}
+.volRow{display:flex;align-items:center;gap:14px}
+.volRow input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+.volRow output{min-width:3.2em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.volRow.off{opacity:.5}
+#bReset{position:relative;isolation:isolate;overflow:hidden;touch-action:none;-webkit-touch-callout:none}
+#bReset::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;background:rgba(214,48,49,.6);transform:scaleX(0);transform-origin:0 50%}
+#bReset.holding{color:var(--text);border-color:rgba(214,48,49,.8)}
+#bReset.holding::before{transform:scaleX(1);transition:transform 3s linear}
 .setNote{margin:-4px 0 0;font-size:12.5px;color:var(--muted)}
 .panel .themes .tag{flex:none;font-size:12px;color:rgb(var(--hi-rgb));border:1px solid rgb(var(--hi-rgb));border-radius:99px;padding:2px 8px}
 .panel #games button[aria-pressed="true"]::after{content:none}
@@ -271,11 +279,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="sheet" id="themeSheet" hidden>
   <div class="panel setPanel" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
     <h2 id="themeTitle">Settings</h2>
-    <h3>Sound</h3>
-    <div class="tabs" id="soundTabs">
-      <button type="button" data-sound="1">On</button>
-      <button type="button" data-sound="0">Off</button>
-    </div>
     <h3>Suit colors</h3>
     <div class="tabs" id="suitTabs">
       <button type="button" data-suits="2"><span class="chip"><i style="color:#1d1b24">&#9824;&#xFE0E;</i><i style="color:#c5122f">&#9829;&#xFE0E;</i><i style="color:#c5122f">&#9830;&#xFE0E;</i><i style="color:#1d1b24">&#9827;&#xFE0E;</i></span>Two colors</button>
@@ -292,6 +295,18 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <button type="button" id="bThemeClose" style="justify-content:center">Done</button>
   </div>
 </div>
+<div class="sheet" id="soundSheet" hidden>
+  <div class="panel setPanel" role="dialog" aria-modal="true" aria-labelledby="soundTitle">
+    <h2 id="soundTitle">Sound</h2>
+    <div class="tabs" id="soundTabs">
+      <button type="button" data-sound="1">On</button>
+      <button type="button" data-sound="0">Off</button>
+    </div>
+    <h3><label for="vol">Volume</label></h3>
+    <div class="volRow" id="volRow"><input type="range" id="vol" min="0" max="100" step="5" value="100"><output id="volOut" for="vol">100%</output></div>
+    <button type="button" id="bSoundClose" style="justify-content:center">Done</button>
+  </div>
+</div>
 <div class="sheet" id="statsSheet" hidden>
   <div class="panel statsPanel" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
     <h2 id="statsTitle">Stats</h2>
@@ -300,7 +315,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <h3>Recent games</h3>
     <ul class="recent" id="recent"></ul>
     <div class="foot">
-      <button type="button" class="quiet" id="bReset">Reset stats</button>
+      <button type="button" class="quiet" id="bReset">Hold for 3 seconds to reset stats</button>
       <button type="button" id="bStatsClose">Done</button>
     </div>
   </div>
@@ -455,10 +470,19 @@ function noiseBuf(c){
   for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   return b;
 }
+var VKEY='spider.volume.v1',volume=100;
+try{var v0=localStorage.getItem(VKEY);if(v0!==null&&isFinite(+v0))volume=Math.max(0,Math.min(100,Math.round(+v0)));}catch(e){}
+function volGain(){return Math.pow(volume/100,1.7);}   /* eased, so the slider feels even to the ear */
+function setVolume(v,save){
+  volume=Math.max(0,Math.min(100,Math.round(v)));
+  if(snd.out)try{snd.out.gain.value=2.2*volGain();}catch(e){}
+  $('vol').value=volume;$('volOut').textContent=volume+'%';
+  if(save)try{localStorage.setItem(VKEY,String(volume));}catch(e){}
+}
 function mixer(c){
   /* one volume stage plus a limiter, so a busy moment (fanfare over bouncing cards) cannot distort */
   var g=c.createGain(),lim=c.createDynamicsCompressor();
-  g.gain.value=2.2;lim.threshold.value=-9;lim.knee.value=6;lim.ratio.value=10;lim.attack.value=0.002;lim.release.value=0.12;
+  g.gain.value=2.2*volGain();lim.threshold.value=-9;lim.knee.value=6;lim.ratio.value=10;lim.attack.value=0.002;lim.release.value=0.12;
   g.connect(lim);lim.connect(c.destination);
   return g;
 }
@@ -565,6 +589,7 @@ function setSound(on,keep){
   snd.on=on;if(!keep)try{localStorage.setItem(NKEY,on?'1':'0');}catch(e){}
   if(!on)try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(e){}
   $('soundTabs').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String((x.getAttribute('data-sound')==='1')===on));});
+  $('volRow').classList.toggle('off',!on);
   var b=$('bSound');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Sound on':'Sound off');
 }
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){snd.armed=true;if(snd.on&&!live()&&snd.ctx&&ev!=='pointerdown')kick(snd.ctx);},true);});
@@ -657,7 +682,7 @@ function renderStats2(){
     var d=new Date(g.at),when=d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
     return '<li><span class="pill'+(g.won?' w':'')+'">'+(g.won?'Won':'Lost')+'</span><span>'+(g.won?'Score '+g.score+' \u00b7 '+g.moves+' moves \u00b7 '+fmt(g.secs):(g.note||g.runs+' of 8 runs')+' \u00b7 '+g.moves+(g.moves===1?' move':' moves')+' \u00b7 '+fmt(g.secs))+'</span><span class="when">'+when+'</span></li>';
   }).join(''):'<li class="none" style="display:block">No finished games yet. A game is counted when you win it or replace it with a new one.</li>';
-  $('bReset').textContent=resetArmed?'Tap again to erase all stats':'Reset stats';
+  if(!holdT)$('bReset').textContent=resetArmed?'Stats erased':'Hold for 3 seconds to reset stats';
 }
 function openStats(){statsTab=active==='spider'?state.n:RULES[active].key(G.st);resetArmed=false;renderStats2();$('statsSheet').hidden=false;}
 
@@ -1716,7 +1741,7 @@ $('gamesSheet').addEventListener('click',function(e){
   $('gamesSheet').hidden=true;
   if(b.getAttribute('data-game')!==active)setGame(b.getAttribute('data-game'));
 });
-$('bSound').addEventListener('click',function(){setSound(!snd.on);if(snd.on)soundOn();});
+$('bSound').addEventListener('click',function(){setVolume(volume,false);$('soundSheet').hidden=false;});
 $('bTheme').addEventListener('click',function(){renderThemes();$('themeSheet').hidden=false;});
 $('bThemeClose').addEventListener('click',function(){$('themeSheet').hidden=true;});
 function setLevel(v){
@@ -1729,6 +1754,12 @@ $('levelTabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-level]');if(!b)return;
   setLevel(b.getAttribute('data-level'));try{localStorage.setItem(LKEY,level);}catch(err){}
 });
+function toggleSound(){setSound(!snd.on);if(snd.on)soundOn();}
+$('bSoundClose').addEventListener('click',function(){$('soundSheet').hidden=true;});
+$('soundSheet').addEventListener('click',function(e){if(e.target===$('soundSheet'))$('soundSheet').hidden=true;});
+$('vol').addEventListener('input',function(){setVolume(+this.value,false);});
+$('vol').addEventListener('change',function(){setVolume(+this.value,true);if(snd.on)sfx('hint');});
+setVolume(volume,false);
 $('soundTabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-sound]');if(!b)return;
   setSound(b.getAttribute('data-sound')==='1');if(snd.on)soundOn();
@@ -1750,13 +1781,34 @@ $('themeSheet').addEventListener('click',function(e){
   applyTheme(b.getAttribute('data-skin-id'));renderThemes();
   try{localStorage.setItem(TKEY,theme);}catch(err){}
 });
-$('bStatsClose').addEventListener('click',function(){$('statsSheet').hidden=true;});
-$('statsSheet').addEventListener('click',function(e){if(e.target===$('statsSheet'))$('statsSheet').hidden=true;});
+$('bStatsClose').addEventListener('click',function(){holdStop();$('statsSheet').hidden=true;});
+/* close on a tap of the backdrop only when the press began there: after a hold-to-reset the panel shrinks and the release can land outside it */
+var statsDown=null;
+$('statsSheet').addEventListener('pointerdown',function(e){statsDown=e.target;});
+$('statsSheet').addEventListener('click',function(e){if(e.target===$('statsSheet')&&statsDown===$('statsSheet')){holdStop();$('statsSheet').hidden=true;}});
 $('statTabs').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(!b)return;statModes().forEach(function(x){if(String(x[0])===b.dataset.tab)statsTab=x[0];});resetArmed=false;renderStats2();});
-$('bReset').addEventListener('click',function(){
-  if(!resetArmed){resetArmed=true;renderStats2();return;}
-  stats=freshStats();saveStats();resetArmed=false;renderStats2();
-});
+var holdT=0,holdTick=0,holdEnd=0;
+function holdLabel(){$('bReset').textContent='Keep holding\u2026 '+Math.max(1,Math.ceil((holdEnd-Date.now())/1000));}
+function holdStop(){
+  if(!holdT)return;clearTimeout(holdT);clearInterval(holdTick);holdT=0;
+  $('bReset').classList.remove('holding');renderStats2();
+}
+function holdStart(){
+  if(holdT)return;resetArmed=false;holdEnd=Date.now()+3000;
+  $('bReset').classList.add('holding');holdLabel();holdTick=setInterval(holdLabel,200);
+  holdT=setTimeout(function(){
+    clearInterval(holdTick);holdT=0;$('bReset').classList.remove('holding');
+    stats=freshStats();saveStats();resetArmed=true;renderStats2();
+  },3000);
+}
+(function(b){
+  b.addEventListener('pointerdown',function(e){if(e.button)return;holdStart();});
+  ['pointerup','pointerleave','pointercancel','blur'].forEach(function(ev){b.addEventListener(ev,holdStop);});
+  b.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)holdStart();});
+  b.addEventListener('keyup',holdStop);
+  b.addEventListener('contextmenu',function(e){e.preventDefault();});
+})($('bReset'));
+
 sheet.addEventListener('click',function(e){
   var b=e.target.closest('button[data-n]'),m=e.target.closest('button[data-m]');
   if(b){sheet.hidden=true;newGame(Number(b.dataset.n));}
@@ -1801,7 +1853,7 @@ document.addEventListener('keydown',function(e){
   else if(k==='n')openSheet(false);
   else if(k==='s')openStats();
   else if(k==='t')$('bTheme').click();
-  else if(k==='m')$('bSound').click();
+  else if(k==='m')toggleSound();
 });
 
 /* ---------- timer, saving, start ---------- */
