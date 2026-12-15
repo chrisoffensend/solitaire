@@ -35,8 +35,8 @@ button{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* suit colours: one setting for every game and theme */
-:root[data-suits="2"]{--ink-d:#c5122f;--ink-c:#1d1b24}
-:root[data-suits="4"]{--ink-d:#1c5cc0;--ink-c:#1a7a45}
+:root[data-suits="2"]{--ink-d:#c5122f;--ink-c:#1d1b24;--acc-d:#1f4fa3;--acc-c:#c5122f}
+:root[data-suits="4"]{--ink-d:#1c5cc0;--ink-c:#1a7a45;--acc-d:#c5122f;--acc-c:#c5122f}
 /* themes: the table, card backs and highlights change; card faces stay ivory for legibility */
 [data-skin]{--back-art:repeating-conic-gradient(from 0deg at 50% 50%,var(--back-line) 0 3deg,transparent 3deg 45deg),repeating-radial-gradient(circle at 50% 50%,transparent 0 5px,var(--back-line) 5px 6px)}
 [data-skin="classic"]{--table:#1b5e34;--table-lit:#257643;--text:#f3f7f1;--muted:#d6ead9;--accent:#f4c542;--accent-ink:#2b2100;--title:#f4c542;--face:#fdfdf8;--face-dim:#dcdcd2;
@@ -51,6 +51,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="su-h" viewBox="-10 -10 20 20"><path d="M0 8.6C-9.5 1.5-9.6-2.6-9.6-4.3-9.6-8.3-3.2-10 0-5 3.2-10 9.6-8.3 9.6-4.3 9.6-2.6 9.5 1.5 0 8.6Z"/></symbol>
+<symbol id="su-d" viewBox="-10 -10 20 20"><path d="M0-9.6Q3.2-4.2 7.4 0 3.2 4.2 0 9.6-3.2 4.2-7.4 0-3.2-4.2 0-9.6Z"/></symbol>
+<symbol id="su-s" viewBox="-10 -10 20 20"><path d="M0-9.4C3-4.4 9.4-1.4 9.4 3.2 9.4 6.9 4.6 8.2 1.5 5.2 1.8 7.3 2.6 8.5 3.8 9.5H-3.8C-2.6 8.5-1.8 7.3-1.5 5.2-4.6 8.2-9.4 6.9-9.4 3.2-9.4-1.4-3-4.4 0-9.4Z"/></symbol>
+<symbol id="su-c" viewBox="-10 -10 20 20"><circle cx="0" cy="-4.9" r="4.3"/><circle cx="-5" cy="1.9" r="4.3"/><circle cx="5" cy="1.9" r="4.3"/><path d="M-2 -1h4v2C2 5.4 2.7 8 4 9.5H-4C-2.7 8-2 5.4-2 1Z"/></symbol>
+<symbol id="ct-body" viewBox="0 0 66 47"><path d="M3 47 9 33Q33 23 57 33L63 47Z" fill="currentColor"/><path d="M8.5 41 13 32.2M53 32.2 57.5 41" stroke="#e3b23c" stroke-width="1.3" fill="none"/><path d="M25 47 27 30H39L41 47Z" fill="#e3b23c" stroke="#1d1b24" stroke-width=".6"/><path d="M33 34.5l2.4 3.4-2.4 3.4-2.4-3.4zM33 42.3l2.4 3.4-2.4 3.4-2.4-3.4z" fill="var(--acc)"/><path d="M19 32Q33 42 47 32L45 27Q33 34 21 27Z" fill="#fff" stroke="#1d1b24" stroke-width=".7"/><path d="M24.5 31.4v1.6M28.5 33.2v1.6M37.5 33.2v1.6M41.5 31.4v1.6" stroke="#1d1b24" stroke-width=".9" fill="none"/><ellipse cx="33" cy="19.5" rx="8" ry="9.5" fill="#f6dcc0" stroke="#1d1b24" stroke-width=".7"/><path d="M28.8 18.2h2.6M34.6 18.2h2.6" stroke="#1d1b24" stroke-width="1.1" fill="none"/><path d="M33 19v3.6l-1.2.5" stroke="#1d1b24" stroke-width=".7" fill="none"/></symbol>
+<symbol id="ct-13" viewBox="0 0 66 47"><use href="#ct-body"/><path d="M25.2 15Q21.6 24 25.4 31.5L27.4 23ZM40.8 15Q44.4 24 40.6 31.5L38.6 23Z" fill="#8d8478" stroke="#1d1b24" stroke-width=".5"/><path d="M26 23Q26.5 34 33 36.5 39.5 34 40 23 37 26.6 33 25 29 26.6 26 23Z" fill="#8d8478" stroke="#1d1b24" stroke-width=".6"/><path d="M31 27.6q2 1 4 0" stroke="#1d1b24" stroke-width=".8" fill="none"/><path d="M24 12 22.5 1.6 28 6.6 33 .9 38 6.6 43.5 1.6 42 12Z" fill="#e3b23c" stroke="#1d1b24" stroke-width=".7"/><rect x="24" y="9.4" width="18" height="3.2" fill="var(--acc)" stroke="#1d1b24" stroke-width=".6"/><circle cx="33" cy="11" r="1" fill="#e3b23c"/><path d="M56 3.5 57.8 7V31H54.2V7Z" fill="#c9d1d8" stroke="#1d1b24" stroke-width=".6"/><path d="M51 31.6h10" stroke="#1d1b24" stroke-width="2.6"/><path d="M51.4 31.6h9.2" stroke="#e3b23c" stroke-width="1.5"/><path d="M56 33v14" stroke="#1d1b24" stroke-width="2.4"/><circle cx="56" cy="37.5" r="3" fill="#f6dcc0" stroke="#1d1b24" stroke-width=".6"/></symbol>
+<symbol id="ct-12" viewBox="0 0 66 47"><path d="M24 19Q20.5 5.5 33 5.5 45.5 5.5 42 19L44.8 34 39.4 30.5 40.4 19Q33 12.5 25.6 19L26.6 30.5 21.2 34Z" fill="#c98a2b" stroke="#1d1b24" stroke-width=".6"/><use href="#ct-body"/><path d="M25 17.5Q26 9.5 33 9.5 40 9.5 41 17.5 37 12.5 33 12.5 29 12.5 25 17.5Z" fill="#c98a2b" stroke="#1d1b24" stroke-width=".5"/><path d="M31 25.4q2 1.2 4 0" stroke="#b3122c" stroke-width="1" fill="none"/><path d="M26.5 8.6 25.4 1.6 29.6 5 33 .9 36.4 5 40.6 1.6 39.5 8.6Z" fill="#e3b23c" stroke="#1d1b24" stroke-width=".7"/><circle cx="33" cy="6.4" r="1" fill="var(--acc)"/><path d="M56 47V22" stroke="#2f7d46" stroke-width="1.5" fill="none"/><path d="M56 31Q60.5 28 61.5 32 58 33.5 56 31Z" fill="#2f7d46"/><circle cx="56" cy="18.5" r="4.6" fill="var(--acc)" stroke="#1d1b24" stroke-width=".6"/><circle cx="56" cy="18.5" r="1.7" fill="#e3b23c"/><circle cx="56" cy="38.5" r="3" fill="#f6dcc0" stroke="#1d1b24" stroke-width=".6"/></symbol>
+<symbol id="ct-11" viewBox="0 0 66 47"><use href="#ct-body"/><path d="M24.8 14.5Q21.4 24 25 30.8L27.6 22ZM41.2 14.5Q44.6 24 41 30.8L38.4 22Z" fill="#3a2f28"/><path d="M31 25.4q2 .9 4 0" stroke="#1d1b24" stroke-width=".8" fill="none"/><path d="M23.5 13.5Q24 3.2 33 3.2 42 3.2 42.5 13.5Z" fill="var(--acc)" stroke="#1d1b24" stroke-width=".7"/><path d="M22 13.6h22" stroke="#1d1b24" stroke-width="2.6" stroke-linecap="round"/><path d="M22.4 13.6h21.2" stroke="#e3b23c" stroke-width="1.4" stroke-linecap="round"/><path d="M40.5 7Q47 -1 52 3.6 46 5.2 42.6 10.5Z" fill="#e3b23c" stroke="#1d1b24" stroke-width=".6"/><path d="M56 6v41" stroke="#1d1b24" stroke-width="2.6"/><path d="M56 6.5v40.5" stroke="#8a6238" stroke-width="1.5"/><path d="M56 1 58 6.5H54Z" fill="#c9d1d8" stroke="#1d1b24" stroke-width=".5"/><path d="M57 8Q63.5 9 63.5 16.5 60 13.6 57 14.4Z" fill="#c9d1d8" stroke="#1d1b24" stroke-width=".6"/><circle cx="56" cy="37.5" r="3" fill="#f6dcc0" stroke="#1d1b24" stroke-width=".6"/></symbol>
+</defs></svg>
 <div class="felt"><div class="app" id="app">
 
 <style>
@@ -60,7 +70,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .brand{display:flex;align-items:center;gap:10px}
 @media (max-width:430px){.bar h1{display:none}.stats{gap:12px}.actions{gap:6px}.actions button{padding:11px 2px;font-size:14px;white-space:nowrap}}
 @media (max-width:380px){.stats{gap:9px}.stats dt{font-size:10px;letter-spacing:.03em}}
-#bGames{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
+#bGames,#bStats{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
 #bSound{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
 #bSound .mt,#bSound[aria-pressed="false"] .wv{display:none}
 #bSound[aria-pressed="false"] .mt{display:inline}
@@ -72,7 +82,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .stats dd{margin:0;font:600 19px/1 var(--display);font-variant-numeric:tabular-nums;min-width:2ch}
 </style>
 <header class="bar">
-  <div class="brand"><h1 id="gameName">Spider</h1><button type="button" id="bGames" aria-label="Choose game" title="Choose game"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="10" height="14" rx="1.6" transform="rotate(-10 8.5 13)"/><rect x="10.5" y="4" width="10" height="14" rx="1.6" fill="currentColor" fill-opacity=".25"/></svg></button><button type="button" id="bTheme" aria-label="Settings" title="Settings"></button><button type="button" id="bSound" aria-pressed="true" aria-label="Sound on" title="Sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z" fill="currentColor"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mt" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button></div>
+  <div class="brand"><h1 id="gameName">Spider</h1><button type="button" id="bGames" aria-label="Choose game" title="Choose game"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="10" height="14" rx="1.6" transform="rotate(-10 8.5 13)"/><rect x="10.5" y="4" width="10" height="14" rx="1.6" fill="currentColor" fill-opacity=".25"/></svg></button><button type="button" id="bTheme" aria-label="Settings" title="Settings"></button><button type="button" id="bStats" aria-label="Stats" title="Stats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 19.5v-7M12 19.5v-15M18.5 19.5v-10"/></svg></button><button type="button" id="bSound" aria-pressed="true" aria-label="Sound on" title="Sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z" fill="currentColor"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mt" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button></div>
   <dl class="stats">
     <div><dt>Score</dt><dd id="score">500</dd></div>
     <div><dt>Moves</dt><dd id="moves">0</dd></div>
@@ -110,7 +120,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card.up.locked{background:var(--face-dim);cursor:default}
 .card .top{display:flex;justify-content:space-between;align-items:baseline;padding:1px calc(var(--cw)*.08) 0;font:700 var(--fs)/1.2 var(--display);pointer-events:none}
 .card .pip{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:calc(var(--cw)*.62);line-height:1;pointer-events:none}
-.s-s{color:var(--ink-s)}.s-h{color:var(--ink-h)}.s-d{color:var(--ink-d)}.s-c{color:var(--ink-c)}
+.s-s{color:var(--ink-s);--acc:#c5122f}.s-h{color:var(--ink-h);--acc:#1f4fa3}.s-d{color:var(--ink-d);--acc:var(--acc-d)}.s-c{color:var(--ink-c);--acc:var(--acc-c)}
+/* larger cards (tablets, desktops) get full faces: pip layouts, mirrored corner index, court cards */
+.card .art,.card .bot{display:none}
+.rich .card.up .art{display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.rich .card .art svg{display:block;width:100%;height:100%;fill:currentColor}
+.rich .card .pip{display:none}
+.rich .card.up .bot{display:flex;position:absolute;left:0;right:0;bottom:0;transform:rotate(180deg);justify-content:space-between;align-items:baseline;padding:1px calc(var(--cw)*.08) 0;font:700 var(--fs)/1.2 var(--display);pointer-events:none}
+.rich .card.up.locked .art{opacity:.8}
 .card.drag{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.45);cursor:grabbing}
 .card.hint,.card.hint-dest{box-shadow:0 0 0 2px rgb(var(--hi-rgb)),0 0 10px 2px rgba(var(--hi-rgb),.6)}
 .card .cover{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
@@ -151,7 +168,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <nav class="actions" aria-label="Game controls">
   <button type="button" id="bNew">New game</button>
   <button type="button" id="bUndo">Undo</button>
-  <button type="button" id="bStats">Stats</button>
   <button type="button" id="bHint" class="primary">Hint</button>
 </nav>
 
@@ -226,8 +242,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .panel .themes .tag{flex:none;font-size:12px;color:rgb(var(--hi-rgb));border:1px solid rgb(var(--hi-rgb));border-radius:99px;padding:2px 8px}
 .panel #games button[aria-pressed="true"]::after{content:none}
 /* narrow phones: these come last so they win over the base rules above */
-@media (max-width:380px){.bar{gap:6px}.brand{gap:5px}#bSound{width:24px}.stats{gap:7px}.stats div{gap:3px}}
-@media (max-width:430px){.bar{gap:6px}.brand{gap:3px}#bGames,#bSound{width:24px}#bTheme{width:20px;height:20px;margin:0 2px}.stats{gap:7px}.stats div{gap:3px}.stats dt{font-size:9.5px;letter-spacing:.02em}.stats dd{font-size:17px}}
+@media (max-width:380px){.bar{gap:6px}.brand{gap:5px}#bSound,#bStats{width:24px}.stats{gap:7px}.stats div{gap:3px}}
+@media (max-width:430px){.bar{gap:6px}.brand{gap:3px}#bGames,#bSound,#bStats{width:24px}#bTheme{width:20px;height:20px;margin:0 2px}.stats{gap:7px}.stats div{gap:3px}.stats dt{font-size:9.5px;letter-spacing:.02em}.stats dd{font-size:17px}}
 @media (max-width:430px){.found{gap:3px}.slot{width:21px;height:30px;font-size:15px}.stock{gap:6px;padding-left:0}.actions{gap:6px}.actions button{padding:11px 2px;font-size:14px;white-space:nowrap}}
 </style>
 <div class="sheet" id="gamesSheet" hidden>
@@ -559,12 +575,12 @@ function renderThemes(){
 }
 try{applyTheme(localStorage.getItem(TKEY)||'classic');}catch(e){applyTheme('classic');}
 /* suit colours: two (red and black) or four (diamonds blue, clubs green); shared by every game */
-var UKEY='spider.suits.v1',suits='4';
+var UKEY='spider.suits.v1',suits='2';
 function applySuits(v){
-  suits=v==='2'?'2':'4';document.documentElement.setAttribute('data-suits',suits);
+  suits=v==='4'?'4':'2';document.documentElement.setAttribute('data-suits',suits);
   $('suitTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-suits')===suits));});
 }
-try{applySuits(localStorage.getItem(UKEY));}catch(e){applySuits('4');}
+try{applySuits(localStorage.getItem(UKEY));}catch(e){applySuits('2');}
 
 /* ---------- stats: kept on this device, per suit count ---------- */
 var SKEY='spider.stats.v1',STATKEYS=[1,2,4,'k1','k3','fc','py','tp'],stats=loadStats(),statsTab=1,resetArmed=false;
@@ -742,6 +758,7 @@ function measure(){
   cw=Math.min((W-9*gap)/10,Math.max(24,H*0.36/1.4));ch=cw*1.4;fs=Math.max(11,Math.min(22,cw*0.4));
   app.style.setProperty('--cw',cw+'px');app.style.setProperty('--ch',ch+'px');
   app.style.setProperty('--gap',gap+'px');app.style.setProperty('--fs',fs+'px');
+  if(W>0)setRich(cw);
 }
 function offsets(col,H){
   var nd=0;col.forEach(function(c){if(!c.up)nd++;});
@@ -753,6 +770,24 @@ function offsets(col,H){
   if(need()>H&&gaps){u=Math.max(8,(H-ch-nd*d)/gaps);}
   return {d:d,u:u};
 }
+/* full card faces, used when cards are large enough to carry them */
+var PIPX=[31,50,69],PIPS={2:[[1,38],[1,102]],3:[[1,38],[1,70],[1,102]],4:[[0,38],[2,38],[0,102],[2,102]],5:[[0,38],[2,38],[1,70],[0,102],[2,102]],
+  6:[[0,38],[2,38],[0,70],[2,70],[0,102],[2,102]],7:[[0,38],[2,38],[1,54],[0,70],[2,70],[0,102],[2,102]],8:[[0,38],[2,38],[1,54],[0,70],[2,70],[1,86],[0,102],[2,102]],
+  9:[[0,38],[2,38],[0,59.3],[2,59.3],[1,70],[0,80.7],[2,80.7],[0,102],[2,102]],10:[[0,38],[2,38],[1,48.6],[0,59.3],[2,59.3],[0,80.7],[2,80.7],[1,91.4],[0,102],[2,102]]},artCache={};
+function pipAt(s,x,y,z){return '<use href="#su-'+s+'" x="'+(x-z/2)+'" y="'+(y-z/2)+'" width="'+z+'" height="'+z+'"'+(y>70?' transform="rotate(180 '+x+' '+y+')"':'')+'/>';}
+function artFor(s,r){
+  var k=s+r;if(artCache[k])return artCache[k];
+  var h='<svg viewBox="0 0 100 140" aria-hidden="true">';
+  if(r===1)h+=pipAt(s,50,70,46);
+  else if(r<=10){var z=r>8?16:18;PIPS[r].forEach(function(p){h+=pipAt(s,PIPX[p[0]],p[1],z);});}
+  else{
+    h+='<rect x="17" y="23" width="66" height="94" rx="3" fill="rgba(120,90,20,.07)" stroke="currentColor" stroke-width="1.2"/>';
+    h+='<use href="#ct-'+r+'" x="17" y="23" width="66" height="47"/><use href="#ct-'+r+'" x="17" y="23" width="66" height="47" transform="rotate(180 50 70)"/>';
+    h+='<path d="M17 70H83" stroke="#1d1b24" stroke-width=".8"/>'+pipAt(s,25.5,31.5,11)+'<g transform="rotate(180 50 70)">'+pipAt(s,25.5,31.5,11)+'</g>';
+  }
+  return (artCache[k]=h+'</svg>');
+}
+function setRich(w){app.classList.toggle('rich',w>=58);}
 function makeCard(card){
   var el=document.createElement('div');el.dataset.id=card.id;
   cardEls.set(card.id,el);return el;
@@ -763,7 +798,8 @@ function paint(el,card,locked){
   var want=card.up?'1':'0';
   if(el.dataset.f!==want){
     el.dataset.f=want;
-    el.innerHTML=card.up?'<div class="top"><span>'+RANK[card.r]+'</span><span>'+GLYPH[card.s]+'</span></div><div class="pip">'+GLYPH[card.s]+'</div>':'';
+    var idx='<span>'+RANK[card.r]+'</span><span>'+GLYPH[card.s]+'</span>';
+    el.innerHTML=card.up?'<div class="top">'+idx+'</div><div class="pip">'+GLYPH[card.s]+'</div><div class="art">'+artFor(card.s,card.r)+'</div><div class="bot">'+idx+'</div>':'';
   }
 }
 function relayout(){
@@ -1535,6 +1571,7 @@ function gRender(kind){
   var R=RULES[G.id],st=G.st;if(!st)return;
   var geo=G.geo=R.geo(board.clientWidth,board.clientHeight,st);
   board.style.setProperty('--cw',geo.cw+'px');board.style.setProperty('--ch',geo.ch+'px');board.style.setProperty('--fs',geo.fs+'px');
+  setRich(geo.cw);
   board.querySelectorAll('.gslot,.gnote').forEach(function(el){el.remove();});
   geo.slots.forEach(function(s){
     var d=document.createElement('div');d.className='gslot';d.setAttribute('data-pile',s[0]);
