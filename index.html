@@ -30,6 +30,7 @@ html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:manipulatio
 html{background:var(--table)}
 /* The table is a fixed, full-screen box with a flat colour. iPadOS 26 and later blur the top of a Home Screen web app
    unless such a box sits at the top edge; the soft glow is drawn on a layer inside it. */
+.cap{display:none}
 .felt{position:fixed;left:0;top:0;right:0;bottom:0;background-color:var(--table)}
 .felt::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,var(--table-lit),var(--table) 70%)}
 body{background:var(--table);color:var(--text);font:500 15px/1.3 var(--body);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -63,6 +64,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <symbol id="ct-12" viewBox="0 0 66 47"><path d="M24 19Q20.5 5.5 33 5.5 45.5 5.5 42 19L44.8 34 39.4 30.5 40.4 19Q33 12.5 25.6 19L26.6 30.5 21.2 34Z" fill="#c98a2b" stroke="#1d1b24" stroke-width=".6"/><use href="#ct-body"/><path d="M25 17.5Q26 9.5 33 9.5 40 9.5 41 17.5 37 12.5 33 12.5 29 12.5 25 17.5Z" fill="#c98a2b" stroke="#1d1b24" stroke-width=".5"/><path d="M31 25.4q2 1.2 4 0" stroke="#b3122c" stroke-width="1" fill="none"/><path d="M26.5 8.6 25.4 1.6 29.6 5 33 .9 36.4 5 40.6 1.6 39.5 8.6Z" fill="#e3b23c" stroke="#1d1b24" stroke-width=".7"/><circle cx="33" cy="6.4" r="1" fill="var(--acc)"/><path d="M56 47V22" stroke="#2f7d46" stroke-width="1.5" fill="none"/><path d="M56 31Q60.5 28 61.5 32 58 33.5 56 31Z" fill="#2f7d46"/><circle cx="56" cy="18.5" r="4.6" fill="var(--acc)" stroke="#1d1b24" stroke-width=".6"/><circle cx="56" cy="18.5" r="1.7" fill="#e3b23c"/><circle cx="56" cy="38.5" r="3" fill="#f6dcc0" stroke="#1d1b24" stroke-width=".6"/></symbol>
 <symbol id="ct-11" viewBox="0 0 66 47"><use href="#ct-body"/><path d="M24.8 14.5Q21.4 24 25 30.8L27.6 22ZM41.2 14.5Q44.6 24 41 30.8L38.4 22Z" fill="#3a2f28"/><path d="M31 25.4q2 .9 4 0" stroke="#1d1b24" stroke-width=".8" fill="none"/><path d="M23.5 13.5Q24 3.2 33 3.2 42 3.2 42.5 13.5Z" fill="var(--acc)" stroke="#1d1b24" stroke-width=".7"/><path d="M22 13.6h22" stroke="#1d1b24" stroke-width="2.6" stroke-linecap="round"/><path d="M22.4 13.6h21.2" stroke="#e3b23c" stroke-width="1.4" stroke-linecap="round"/><path d="M40.5 7Q47 -1 52 3.6 46 5.2 42.6 10.5Z" fill="#e3b23c" stroke="#1d1b24" stroke-width=".6"/><path d="M56 6v41" stroke="#1d1b24" stroke-width="2.6"/><path d="M56 6.5v40.5" stroke="#8a6238" stroke-width="1.5"/><path d="M56 1 58 6.5H54Z" fill="#c9d1d8" stroke="#1d1b24" stroke-width=".5"/><path d="M57 8Q63.5 9 63.5 16.5 60 13.6 57 14.4Z" fill="#c9d1d8" stroke="#1d1b24" stroke-width=".6"/><circle cx="56" cy="37.5" r="3" fill="#f6dcc0" stroke="#1d1b24" stroke-width=".6"/></symbol>
 </defs></svg>
+<div class="cap" aria-hidden="true"></div>
 <div class="felt"><div class="app" id="app">
 
 <style>
@@ -70,7 +72,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bar h1{margin:0;font:700 22px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--title)}
 .brand{display:flex;align-items:center;gap:10px}
-@media (max-width:430px){.bar h1{display:none}.stats{gap:12px}.actions{gap:6px}.actions button{padding:11px 2px;font-size:14px;white-space:nowrap}}
+@media (max-width:430px){.bar h1{display:none}.stats{gap:12px}}
 @media (max-width:380px){.stats{gap:9px}.stats dt{font-size:10px;letter-spacing:.03em}}
 #bGames,#bStats{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
 #bSound{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
@@ -165,18 +167,19 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <style>
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--toast);color:var(--text);padding:8px 14px;border-radius:8px;font-size:14px;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .toast.on{opacity:1}
-.actions{display:flex;gap:8px}
-.actions button{flex:1;padding:11px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:600;cursor:pointer}
+.actions{display:flex;gap:10px;justify-content:center}
+.actions button{flex:0 1 132px;min-width:0;min-height:40px;padding:6px 18px;display:grid;place-items:center;font-size:14.5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:600;cursor:pointer}
 .actions button:active{background:rgba(255,255,255,.14)}
 .actions button:disabled{opacity:.4;cursor:default}
 .actions .primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-@media (max-height:500px){.app{gap:4px;padding-top:6px;padding-bottom:6px}.bar h1{font-size:16px}.rail{min-height:36px}.actions button{padding:6px 8px}.toast{bottom:52px}}
+.actions button.ico{flex-basis:52px;padding:6px 10px}
+@media (max-height:500px){.app{gap:4px;padding-top:6px;padding-bottom:6px}.bar h1{font-size:16px}.rail{min-height:36px}.actions button{min-height:32px;padding:3px 12px}.toast{bottom:52px}}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="actions" aria-label="Game controls">
   <button type="button" id="bNew">New game</button>
-  <button type="button" id="bUndo">Undo</button>
-  <button type="button" id="bRedo">Redo</button>
+  <button type="button" id="bUndo" class="ico" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5v5h5"/><path d="M5.2 10A7.5 7.5 0 1 1 6.2 16.8"/></svg></button>
+  <button type="button" id="bRedo" class="ico" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5v5h-5"/><path d="M18.8 10A7.5 7.5 0 1 0 17.8 16.8"/></svg></button>
   <button type="button" id="bHint" class="primary">Hint</button>
 </nav>
 
@@ -238,7 +241,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .panel .themes .nm{display:flex;flex-direction:column;flex:1;min-width:0;font-size:15px;color:var(--text)}
 .themes .nm b{font-weight:600}
 /* opened from the Home Screen: keep the header clear of the system status bar and its edge blur */
-@media (display-mode:standalone){.app{padding-top:calc(env(safe-area-inset-top) + 14px)}}
+@media (display-mode:standalone){.app{padding-top:calc(env(safe-area-inset-top) + 14px)}.cap{display:block;position:fixed;left:0;top:0;width:100%;height:calc(env(safe-area-inset-top) + 14px);min-height:14px;background-color:var(--table);z-index:5}}
 .panel.setPanel{max-width:560px}
 .setPanel h3{margin-top:6px}
 #levelBox{display:flex;flex-direction:column;gap:10px}
@@ -268,7 +271,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* narrow phones: these come last so they win over the base rules above */
 @media (max-width:380px){.bar{gap:6px}.brand{gap:5px}#bSound,#bStats{width:24px}.stats{gap:7px}.stats div{gap:3px}}
 @media (max-width:430px){.bar{gap:6px}.brand{gap:3px}#bGames,#bSound,#bStats{width:24px}#bTheme{width:20px;height:20px;margin:0 2px}.stats{gap:7px}.stats div{gap:3px}.stats dt{font-size:9.5px;letter-spacing:.02em}.stats dd{font-size:17px}}
-@media (max-width:430px){.found{gap:3px}.slot{width:21px;height:30px;font-size:15px}.stock{gap:6px;padding-left:0}.actions{gap:6px}.actions button{padding:11px 2px;font-size:14px;white-space:nowrap}}
+@media (max-width:430px){.found{gap:3px}.slot{width:21px;height:30px;font-size:15px}.stock{gap:6px;padding-left:0}.actions{gap:8px}.actions button{flex-basis:104px;padding:6px 6px;font-size:14px;white-space:nowrap}.actions button.ico{flex-basis:48px}}
 </style>
 <div class="sheet" id="gamesSheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="gamesTitle">
@@ -297,8 +300,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </div>
     <h3>Card faces</h3>
     <div class="tabs" id="faceTabs">
-      <button type="button" data-faces="full">Detailed</button>
       <button type="button" data-faces="simple">Simple</button>
+      <button type="button" data-faces="full">Detailed</button>
     </div>
     <p class="setNote">Detailed faces show when cards are large enough, such as on an iPad.</p>
     <h3>Theme</h3>
@@ -632,12 +635,12 @@ function applySuits(v){
 }
 try{applySuits(localStorage.getItem(UKEY));}catch(e){applySuits('2');}
 /* card faces: detailed (pips and court cards, on cards large enough) or simple (rank and one suit mark) */
-var FKEY='spider.faces.v1',faces='full';
+var FKEY='spider.faces.v1',faces='simple';
 function applyFaces(v){
-  faces=v==='simple'?'simple':'full';
+  faces=v==='full'?'full':'simple';
   $('faceTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-faces')===faces));});
 }
-try{applyFaces(localStorage.getItem(FKEY));}catch(e){applyFaces('full');}
+try{applyFaces(localStorage.getItem(FKEY));}catch(e){applyFaces('simple');}
 /* corner text: simple faces on large cards get a bigger rank and suit to fill the card */
 function cornerSize(w,min){return Math.max(min||11,Math.min(faces==='simple'&&w>=58?32:22,w*(faces==='simple'&&w>=58?0.3:0.4)));}
 
