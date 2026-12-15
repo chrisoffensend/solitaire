@@ -128,6 +128,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .rich .card .pip{display:none}
 .rich .card.up .bot{display:flex;position:absolute;left:0;right:0;bottom:0;transform:rotate(180deg);justify-content:space-between;align-items:baseline;padding:1px calc(var(--cw)*.08) 0;font:700 var(--fs)/1.2 var(--display);pointer-events:none}
 .rich .card.up.locked .art{opacity:.8}
+.big .card .top{padding:calc(var(--cw)*.02) calc(var(--cw)*.09) 0}
+.big .card .pip{top:calc(var(--fs)*1.2);bottom:2%;display:grid;place-items:center;font-size:calc(var(--cw)*.8)}
 .card.drag{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.45);cursor:grabbing}
 .card.hint,.card.hint-dest{box-shadow:0 0 0 2px rgb(var(--hi-rgb)),0 0 10px 2px rgba(var(--hi-rgb),.6)}
 .card .cover{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
@@ -239,6 +241,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #suitTabs button{flex-direction:column;gap:6px;padding:10px 6px}
 .panel #suitTabs .chip{display:flex;gap:3px;background:#f8f4ea;border-radius:5px;padding:3px 8px;font-size:17px;line-height:1}
 #suitTabs .chip i{font-style:normal}
+.setNote{margin:-4px 0 0;font-size:12.5px;color:var(--muted)}
 .panel .themes .tag{flex:none;font-size:12px;color:rgb(var(--hi-rgb));border:1px solid rgb(var(--hi-rgb));border-radius:99px;padding:2px 8px}
 .panel #games button[aria-pressed="true"]::after{content:none}
 /* narrow phones: these come last so they win over the base rules above */
@@ -276,6 +279,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <button type="button" data-suits="2"><span class="chip"><i style="color:#1d1b24">&#9824;&#xFE0E;</i><i style="color:#c5122f">&#9829;&#xFE0E;</i><i style="color:#c5122f">&#9830;&#xFE0E;</i><i style="color:#1d1b24">&#9827;&#xFE0E;</i></span>Two colors</button>
       <button type="button" data-suits="4"><span class="chip"><i style="color:#1d1b24">&#9824;&#xFE0E;</i><i style="color:#c5122f">&#9829;&#xFE0E;</i><i style="color:#1c5cc0">&#9830;&#xFE0E;</i><i style="color:#1a7a45">&#9827;&#xFE0E;</i></span>Four colors</button>
     </div>
+    <h3>Card faces</h3>
+    <div class="tabs" id="faceTabs">
+      <button type="button" data-faces="full">Detailed</button>
+      <button type="button" data-faces="simple">Simple</button>
+    </div>
+    <p class="setNote">Detailed faces show when cards are large enough, such as on an iPad.</p>
     <h3>Theme</h3>
     <div class="themes" id="themes"></div>
     <button type="button" id="bThemeClose" style="justify-content:center">Done</button>
@@ -581,6 +590,15 @@ function applySuits(v){
   $('suitTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-suits')===suits));});
 }
 try{applySuits(localStorage.getItem(UKEY));}catch(e){applySuits('2');}
+/* card faces: detailed (pips and court cards, on cards large enough) or simple (rank and one suit mark) */
+var FKEY='spider.faces.v1',faces='full';
+function applyFaces(v){
+  faces=v==='simple'?'simple':'full';
+  $('faceTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-faces')===faces));});
+}
+try{applyFaces(localStorage.getItem(FKEY));}catch(e){applyFaces('full');}
+/* corner text: simple faces on large cards get a bigger rank and suit to fill the card */
+function cornerSize(w,min){return Math.max(min||11,Math.min(faces==='simple'&&w>=58?32:22,w*(faces==='simple'&&w>=58?0.3:0.4)));}
 
 /* ---------- stats: kept on this device, per suit count ---------- */
 var SKEY='spider.stats.v1',STATKEYS=[1,2,4,'k1','k3','fc','py','tp'],stats=loadStats(),statsTab=1,resetArmed=false;
@@ -755,7 +773,7 @@ function clearHint(){
 function measure(){
   var W=tableau.clientWidth,gap=W<520?3:8;
   var H=tableau.clientHeight;
-  cw=Math.min((W-9*gap)/10,Math.max(24,H*0.36/1.4));ch=cw*1.4;fs=Math.max(11,Math.min(22,cw*0.4));
+  cw=Math.min((W-9*gap)/10,Math.max(24,H*0.36/1.4));ch=cw*1.4;fs=cornerSize(cw);
   app.style.setProperty('--cw',cw+'px');app.style.setProperty('--ch',ch+'px');
   app.style.setProperty('--gap',gap+'px');app.style.setProperty('--fs',fs+'px');
   if(W>0)setRich(cw);
@@ -787,7 +805,7 @@ function artFor(s,r){
   }
   return (artCache[k]=h+'</svg>');
 }
-function setRich(w){app.classList.toggle('rich',w>=58);}
+function setRich(w){app.classList.toggle('rich',faces==='full'&&w>=58);app.classList.toggle('big',faces==='simple'&&w>=58);}
 function makeCard(card){
   var el=document.createElement('div');el.dataset.id=card.id;
   cardEls.set(card.id,el);return el;
@@ -1124,7 +1142,7 @@ function left28(st){var n=0;st.piles.p.forEach(function(c){if(c)n++;});return n;
 /* ---- geometry shared by the two column games ---- */
 function colGeo(W,H,cols,st,tabs){
   var g=W<520?4:10,cw=Math.min((W-(cols-1)*g)/cols,H/(3.3*1.4),120),ch=cw*1.4;
-  var x0=(W-(cols*cw+(cols-1)*g))/2,y1=ch+Math.max(10,g*1.6),fz=Math.max(11,Math.min(22,cw*0.4)),offs={};
+  var x0=(W-(cols*cw+(cols-1)*g))/2,y1=ch+Math.max(10,g*1.6),fz=cornerSize(cw),offs={};
   tabs.forEach(function(name){
     var p=st.piles[name],nd=0;p.forEach(function(c){if(!c.up)nd++;});
     var gaps=Math.max(0,p.length-nd-1),avail=H-y1-ch,d=Math.max(5,ch*0.13),u=Math.max(fz*1.3+3,ch*0.3);
@@ -1321,7 +1339,7 @@ RULES.pyramid={
   open:function(st,i){var p=st.piles.p;if(!p[i])return false;var kd=this.kids(i);return !kd||(!p[kd[0]]&&!p[kd[1]]);},
   geo:function(W,H,st){
     var g=W<520?3:8,cw=Math.min((W-6*g)/7,(H-2*g-4)/5/1.4,120),ch=cw*1.4,y=4*ch+2*g,P=st.piles;
-    var geo={g:g,cw:cw,ch:ch,fs:Math.max(11,Math.min(22,cw*0.4)),W:W,by:y,sx:W/2-cw*1.5-g,wx:W/2-cw/2,ox:W/2+cw/2+g};
+    var geo={g:g,cw:cw,ch:ch,fs:cornerSize(cw),W:W,by:y,sx:W/2-cw*1.5-g,wx:W/2-cw/2,ox:W/2+cw/2+g};
     geo.slots=[['stock',geo.sx,y,P.stock.length?'':(P.waste.length&&st.x.redeals?'↻':'')],['waste',geo.wx,y,''],['out',geo.ox,y,'']];
     geo.origin=[geo.sx,y];
     geo.notes=[[geo.sx-8,y+ch/2,P.stock.length+' left\n'+st.x.redeals+(st.x.redeals===1?' redeal':' redeals')]];
@@ -1392,7 +1410,7 @@ RULES.tripeaks={
   near:function(a,b){var d=Math.abs(a-b);return d===1||d===12;},
   geo:function(W,H,st){
     var g=W<520?2:8,cw=Math.min((W-9*g)/10,(H-2*g-4)/3.5/1.4,120),ch=cw*1.4,y=2.5*ch+2*g;
-    var geo={g:g,cw:cw,ch:ch,fs:Math.max(10,Math.min(22,cw*0.4)),x0:(W-(10*cw+9*g))/2,by:y,sx:W/2-cw-g/2,wx:W/2+g/2};
+    var geo={g:g,cw:cw,ch:ch,fs:cornerSize(cw,10),x0:(W-(10*cw+9*g))/2,by:y,sx:W/2-cw-g/2,wx:W/2+g/2};
     geo.slots=[['stock',geo.sx,y,''],['waste',geo.wx,y,'']];
     geo.origin=[geo.sx,y];
     geo.notes=[[geo.sx-8,y+ch/2,st.piles.stock.length+' left'+(st.x.streak>1?' · streak '+st.x.streak:'')]];
@@ -1712,6 +1730,12 @@ $('levelTabs').addEventListener('click',function(e){
 $('soundTabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-sound]');if(!b)return;
   setSound(b.getAttribute('data-sound')==='1');if(snd.on)soundOn();
+});
+$('faceTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-faces]');if(!b)return;
+  applyFaces(b.getAttribute('data-faces'));
+  try{localStorage.setItem(FKEY,faces);}catch(err){}
+  if(active==='spider'){measure();render(false);}else gRender();
 });
 $('suitTabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-suits]');if(!b)return;
