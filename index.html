@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Solitaire">
 <meta name="theme-color" content="#1b5e34">
 <script>/* set the saved theme before the first paint, so the page and the status bar never start in the wrong colour */(function(){try{var c={classic:'#1b5e34',dusk:'#2a1f33',princeton:'#141210',hbs:'#6e0b23',ohio:'#353b3f'},t=localStorage.getItem('spider.theme.v1');if(c[t]){document.documentElement.setAttribute('data-skin',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',c[t]);}}catch(e){}})();</script>
@@ -241,7 +241,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .panel .themes .nm{display:flex;flex-direction:column;flex:1;min-width:0;font-size:15px;color:var(--text)}
 .themes .nm b{font-weight:600}
 /* opened from the Home Screen: keep the header clear of the system status bar and its edge blur */
-@media (display-mode:standalone){.app{padding-top:calc(env(safe-area-inset-top) + 14px)}.cap{display:block;position:fixed;left:0;top:0;width:100%;height:calc(env(safe-area-inset-top) + 14px);min-height:14px;background-color:var(--table);z-index:5}}
+@media (display-mode:standalone){.app{padding-top:calc(env(safe-area-inset-top) + 14px)}}
 .panel.setPanel{max-width:560px}
 .setPanel h3{margin-top:6px}
 #levelBox{display:flex;flex-direction:column;gap:10px}
