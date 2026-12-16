@@ -1394,6 +1394,8 @@ RULES.freecell={
     return false;
   },
   gain:function(st,from,to){return to[0]==='f'?10:0;},
+  /* finishing bonuses, added once on a win: 4 points for every move under 150 (undos count as moves), and 1 point for every second under ten minutes */
+  bonus:function(st){return {moves:Math.max(0,150-(st.moves+st.undos))*4,time:Math.max(0,600-Math.floor(st.secs))};},
   settle:function(){return 0;},
   auto:function(st){             /* send a card home only when nothing could still need it */
     var P=st.piles,rank={s:0,h:0,d:0,c:0},i,k;
@@ -2024,6 +2026,7 @@ function gStats(){
 }
 function gWin(){
   var st=G.st,R=RULES[G.id];st.won=true;
+  if(R.bonus&&!st.bonus){st.bonus=R.bonus(st);st.base=st.score;st.score+=st.bonus.moves+st.bonus.time;}
   var best=recordGame(st,R.key(st),true,st.score,st.moves+st.undos,{});
   gStats();gSave();
   var open=function(){if(active===st.game&&G.st===st)openSheet(true,best);};
@@ -2281,7 +2284,8 @@ function openSheet(won,best){
   $('sheetTitle').textContent=won?'You cleared the table':'New game';
   var rec=best&&best.length?' New '+best.join(', ')+'.':'';
   var c=cur(),sp=active==='spider';
-  $('sheetMsg').textContent=won?'Score '+c.score+' in '+c.moves+' moves, '+fmt(c.secs)+'.'+rec+' Play again?':(sp?'Pick how many suits to play with.':RULES[active].ask)+(c.moves?' Your current game will count as a loss.':'');
+  var bn=won&&!sp&&G.st.bonus?' That is '+G.st.base+' for the cards, plus '+G.st.bonus.moves+' for moves and '+G.st.bonus.time+' for time.':'';
+  $('sheetMsg').textContent=won?'Score '+c.score+' in '+c.moves+' moves, '+fmt(c.secs)+'.'+bn+rec+' Play again?':(sp?'Pick how many suits to play with.':RULES[active].ask)+(c.moves?' Your current game will count as a loss.':'');
   var cs=sp?state:G.st;$('dealTag').textContent=(won?'That was ':'On the table: ')+dealTag(cs.seed||0,cs.grade||0)+'.';$('dealTag').hidden=cs.seed===undefined;
   $('sheetOpts').innerHTML=sp?'<button type="button" data-n="1">One suit <span>Easiest</span></button><button type="button" data-n="2">Two suits <span>Medium</span></button><button type="button" data-n="4">Four suits <span>Hardest</span></button>'
     :RULES[active].modes.map(function(x){return '<button type="button" data-m="'+x[0]+'">'+(RULES[active].modes.length>1?x[1]:'Deal a new game')+' <span>'+x[2]+'</span></button>';}).join('');
