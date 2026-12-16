@@ -27,6 +27,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:manipulation}
+:root{--hi2-rgb:64,196,222}
 html{background:var(--table)}
 /* The table is a fixed, full-screen box with a flat colour. iPadOS 26 and later blur the top of a Home Screen web app
    unless such a box sits at the top edge; the soft glow is drawn on a layer inside it. */
@@ -121,7 +122,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tableau{flex:1;min-height:0;display:grid;grid-template-columns:repeat(10,1fr);gap:var(--gap);touch-action:none;position:relative}
 .col{position:relative;min-width:0}
 .col::before{content:"";position:absolute;left:calc(50% - var(--cw)/2);width:var(--cw);top:0;height:var(--ch);border:1px dashed var(--line);border-radius:calc(var(--cw)*.1)}
-.col.hint-dest::before{border:2px solid rgb(var(--hi-rgb));background:rgba(var(--hi-rgb),.25);animation:slotPulse .8s ease-in-out 2}
+.col.hint-dest::before{border:2px solid rgb(var(--h));background:rgba(var(--h),.25);animation:slotPulse .8s ease-in-out 3}
 .card{position:absolute;left:calc(50% - var(--cw)/2);width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.1);will-change:transform}
 .card.up{background:var(--face);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 -1px 3px rgba(0,0,0,.25);cursor:grab}
 .card.up.locked{background:var(--face-dim);cursor:default}
@@ -138,9 +139,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .big .card .top{padding:calc(var(--cw)*.02) calc(var(--cw)*.09) 0}
 .big .card .pip{top:calc(var(--fs)*1.2);bottom:2%;display:grid;place-items:center;font-size:calc(var(--cw)*.8)}
 .card.drag{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.45);cursor:grabbing}
-.card.hint,.card.hint-dest{background:#f6dc8a;background:color-mix(in srgb,rgb(var(--hi-rgb)) 48%,var(--face));box-shadow:0 0 0 3px rgb(var(--hi-rgb)),0 0 12px 3px rgba(var(--hi-rgb),.65);animation:hintPulse .8s ease-in-out 2}
-@keyframes hintPulse{0%,100%{background:color-mix(in srgb,rgb(var(--hi-rgb)) 22%,var(--face));box-shadow:0 0 0 2px rgb(var(--hi-rgb)),0 0 6px 1px rgba(var(--hi-rgb),.4)}50%{background:color-mix(in srgb,rgb(var(--hi-rgb)) 72%,var(--face));box-shadow:0 0 0 4px rgb(var(--hi-rgb)),0 0 20px 7px rgba(var(--hi-rgb),.9)}}
-@keyframes slotPulse{0%,100%{background:rgba(var(--hi-rgb),.1)}50%{background:rgba(var(--hi-rgb),.4)}}
+.card.hint{--h:var(--hi-rgb)}.card.hint-dest,.col.hint-dest,.gslot.hint-dest{--h:var(--hi2-rgb)}.gslot.hint{--h:var(--hi-rgb)}
+.card.hint,.card.hint-dest{background:#f6dc8a;background:color-mix(in srgb,rgb(var(--h)) 42%,var(--face));box-shadow:0 0 0 3px rgb(var(--h)),0 0 12px 3px rgba(var(--h),.65);animation:hintPulse .8s ease-in-out 3}
+@keyframes hintPulse{0%,100%{background:color-mix(in srgb,rgb(var(--h)) 20%,var(--face));box-shadow:0 0 0 2px rgb(var(--h)),0 0 6px 1px rgba(var(--h),.4)}50%{background:color-mix(in srgb,rgb(var(--h)) 60%,var(--face));box-shadow:0 0 0 4px rgb(var(--h)),0 0 20px 7px rgba(var(--h),.9)}}
+/* suit colours darken a step on a tinted card so they stay easy to read */
+.card.hint.s-h,.card.hint.s-d,.card.hint-dest.s-h,.card.hint-dest.s-d{color:#7d091b}
+:root[data-suits="4"] .card.hint.s-d,:root[data-suits="4"] .card.hint-dest.s-d{color:#113a80}
+:root[data-suits="4"] .card.hint.s-c,:root[data-suits="4"] .card.hint-dest.s-c{color:#0a4726}
+@keyframes slotPulse{0%,100%{background:rgba(var(--h),.1)}50%{background:rgba(var(--h),.4)}}
 .card .cover{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
 .card.gone{pointer-events:none}
 .card.fly{position:fixed;left:0;top:0;z-index:30;pointer-events:none;transform-origin:0 0;cursor:default}
@@ -162,7 +168,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gburst{position:absolute;left:0;top:0;border-radius:calc(var(--cw)*.1);pointer-events:none;z-index:2500;box-shadow:0 0 0 3px rgb(var(--hi-rgb)),0 0 22px 8px rgba(var(--hi-rgb),.8);animation:gburst .85s ease-out forwards}
 @keyframes gburst{0%{opacity:0;transform:scale(.9)}20%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 .gslot{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border:1px dashed var(--line);border-radius:calc(var(--cw)*.1);display:grid;place-items:center;color:var(--muted);font:600 calc(var(--cw)*.36)/1 var(--display);opacity:.85}
-.gslot.hint,.gslot.hint-dest{border:2px solid rgb(var(--hi-rgb));opacity:1;background:rgba(var(--hi-rgb),.25);animation:slotPulse .8s ease-in-out 2}
+.gslot.hint,.gslot.hint-dest{border:2px solid rgb(var(--h));opacity:1;background:rgba(var(--h),.25);animation:slotPulse .8s ease-in-out 3}
 .gnote{position:absolute;transform:translate(-100%,-50%);font-size:12px;line-height:1.25;color:var(--muted);white-space:pre;text-align:right;pointer-events:none}
 </style>
 <div class="board" id="board" aria-label="Table" hidden></div>
@@ -269,6 +275,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #bReset.holding{color:var(--text);border-color:rgba(214,48,49,.8)}
 #bReset.holding::before{transform:scaleX(1);transition:transform 3s linear}
 .setNote{margin:-4px 0 0;font-size:12.5px;color:var(--muted)}
+@media (min-width:700px) and (min-height:560px){.stats dt{font-size:13px}.stock .lbl{font-size:14px}.gnote{font-size:14px}.tiles dt{font-size:13px}.recent .pill{font-size:13px}.setNote{font-size:14px}.toast{font-size:16px;padding:10px 18px}.panel .themes .tag{font-size:13px}}
+@media (max-width:340px){.pile i{margin-left:-20px}.found{gap:2px}.slot{width:19px}.stock .lbl{font-size:11px}.stock .lbl b{display:none}}
 .panel .themes .tag{flex:none;font-size:12px;color:rgb(var(--hi-rgb));border:1px solid rgb(var(--hi-rgb));border-radius:99px;padding:2px 8px}
 .panel #games button[aria-pressed="true"]::after{content:none}
 /* narrow phones: these come last so they win over the base rules above */
@@ -318,6 +326,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <output id="volOut" for="vol">100%</output>
 </div>
 <div class="upd" id="updBar" role="status" hidden><span>A new version is ready.</span><button type="button" id="bUpd">Reload</button><button type="button" id="bUpdLater" class="later">Later</button></div>
+<div class="sheet" id="stuckSheet" hidden>
+  <div class="panel setPanel" role="dialog" aria-modal="true" aria-labelledby="stuckTitle">
+    <h2 id="stuckTitle">No more moves</h2>
+    <p id="stuckMsg" style="margin:0"></p>
+    <button type="button" id="bStuckUndo" style="justify-content:center">Undo the last move</button>
+    <button type="button" id="bStuckReplay" style="justify-content:center">Replay this deal</button>
+    <button type="button" id="bStuckNew" style="justify-content:center">New game</button>
+    <button type="button" class="quiet" id="bStuckClose">Keep looking</button>
+  </div>
+</div>
 <div class="sheet" id="statsSheet" hidden>
   <div class="panel statsPanel" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
     <h2 id="statsTitle">Stats</h2>
@@ -326,7 +344,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <h3>Recent games</h3>
     <ul class="recent" id="recent"></ul>
     <div class="foot">
-      <button type="button" class="quiet" id="bReset">Hold for 3 seconds to reset stats</button>
+      <button type="button" class="quiet" id="bReset">Hold for 3 seconds to reset all stats</button>
       <button type="button" id="bStatsClose">Done</button>
     </div>
   </div>
@@ -445,7 +463,7 @@ function deal(){
   sfx(reduce?'snap':'row');if(ran)sfx(reduce?'ding':'run');
   if(state.won)showWin();else deadCheck();
 }
-function deadCheck(){if(!state.stock.length&&!anyMove())toast('No moves left. Undo or start a new game.');}
+function deadCheck(){if(!state.stock.length&&!anyMove())stuck(true,700);}
 function undoMove(){
   if(!undo.length||state.won)return;
   clearHint();
@@ -703,7 +721,7 @@ function renderStats2(){
     var d=new Date(g.at),when=d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
     return '<li><span class="pill'+(g.won?' w':'')+'">'+(g.won?'Won':'Lost')+'</span><span>'+(g.won?'Score '+g.score+' \u00b7 '+g.moves+' moves \u00b7 '+fmt(g.secs):(g.note||g.runs+' of 8 runs')+' \u00b7 '+g.moves+(g.moves===1?' move':' moves')+' \u00b7 '+fmt(g.secs))+'</span><span class="when">'+when+'</span></li>';
   }).join(''):'<li class="none" style="display:block">No finished games yet. A game is counted when you win it or replace it with a new one.</li>';
-  if(!holdT)$('bReset').textContent=resetArmed?'Stats erased':'Hold for 3 seconds to reset stats';
+  if(!holdT)$('bReset').textContent=resetArmed?'All stats erased':'Hold for 3 seconds to reset all stats';
 }
 function openStats(){statsTab=active==='spider'?state.n:RULES[active].key(G.st);resetArmed=false;renderStats2();$('statsSheet').hidden=false;}
 
@@ -797,13 +815,15 @@ function anyMove(){
 var lastHint=null;
 function hint(){
   if(state.won)return;clearHint();
-  var h=findHint();sfx('hint');
+  var h=spHint()||findHint();sfx('hint');
+  if(h&&h.deal){toast('Deal a new row.');stockEl.querySelector('.pile').style.outline='3px solid rgb(var(--hi-rgb))';hintTimer=setTimeout(clearHint,2400);return;}
   if(!h){
     if(state.stock.length){
       toast('No helpful moves. Deal a new row.');
       stockEl.querySelector('.pile').style.outline='2px solid rgb(var(--hi-rgb))';
-    }else toast(anyMove()?'No helpful moves found. Try undo, or start a new game.':'No moves left. Undo or start a new game.');
-    hintTimer=setTimeout(clearHint,1600);return;
+      hintTimer=setTimeout(clearHint,2400);
+    }else stuck(!anyMove());
+    return;
   }
   lastHint={f:h.f,i:h.i,t:h.t,at:undo.length+':'+state.moves};      /* a tap on the hinted cards then goes where the hint pointed */
   var src=state.cols[h.f];
@@ -811,7 +831,7 @@ function hint(){
   var dest=state.cols[h.t];
   if(dest.length)cardEls.get(dest[dest.length-1].id).classList.add('hint-dest');
   else colEls[h.t].classList.add('hint-dest');
-  hintTimer=setTimeout(clearHint,1600);
+  hintTimer=setTimeout(clearHint,2400);
 }
 function clearHint(){
   clearTimeout(hintTimer);
@@ -823,15 +843,22 @@ function clearHint(){
 function measure(){
   var W=tableau.clientWidth,gap=W<520?3:8;
   var H=tableau.clientHeight;
-  cw=Math.min((W-9*gap)/10,Math.max(24,H*0.36/1.4));ch=cw*1.4;fs=cornerSize(cw);
+  cw=Math.min((W-9*gap)/10,Math.max(24,H*(H<300?0.3:0.36)/1.4));ch=cw*1.4;fs=cornerSize(cw);
   app.style.setProperty('--cw',cw+'px');app.style.setProperty('--ch',ch+'px');
   app.style.setProperty('--gap',gap+'px');app.style.setProperty('--fs',fs+'px');
   if(W>0)setRich(cw);
 }
+/* when the table is much taller than the cards need (a tablet held upright), open the columns out: one factor for every column, so they stay even */
+var roomy=1;
+function setRoomy(H){
+  roomy=1;var worst=0;
+  state.cols.forEach(function(col){var o=offsets(col,H),nd=0;col.forEach(function(c){if(!c.up)nd++;});worst=Math.max(worst,nd*o.d+Math.max(0,col.length-nd-1)*o.u+ch);});
+  if(worst>ch&&worst<H*0.6)roomy=Math.min(1.7,(H*0.6-ch)/(worst-ch));
+}
 function offsets(col,H){
   var nd=0;col.forEach(function(c){if(!c.up)nd++;});
   var nu=col.length-nd,gaps=Math.max(0,nu-1);
-  var d=Math.max(5,ch*0.13),u=Math.max(fs*1.3+3,ch*0.36);
+  var d=Math.max(5,ch*0.13)*roomy,u=Math.max(fs*1.3+3,ch*0.36)*roomy;
   var need=function(){return nd*d+gaps*u+ch;};
   if(need()>H&&gaps){u=Math.max(fs*1.12+2,Math.min(u,(H-ch-nd*d)/gaps));}
   if(need()>H&&nd){d=Math.max(3,(H-ch-gaps*u)/nd);}
@@ -876,10 +903,10 @@ function paint(el,card,locked){
 function relayout(){
   /* re-fit card positions (e.g. once fonts have loaded) without interrupting any animation */
   measure();
-  var H=tableau.clientHeight;
+  var H=tableau.clientHeight;setRoomy(H);
   state.cols.forEach(function(col,c){
     var o=offsets(col,H),y=0;
-    colEls[c].style.setProperty('--fs',Math.max(8,Math.min(fs,(o.u-1)/1.2))+'px');
+    colEls[c].style.setProperty('--fs',Math.max(8,Math.min(fs,(o.u-0.5)/1.12))+'px');
     col.forEach(function(card){var el=cardEls.get(card.id);if(el)el.style.top=y+'px';y+=card.up?o.u:o.d;});
   });
 }
@@ -898,11 +925,11 @@ function render(animate){
     var p=stockEl.querySelector('.pile');stockRect=((p&&p.lastElementChild)||p||stockEl).getBoundingClientRect();
   }
   cardEls.forEach(stopAnims);
-  var H=tableau.clientHeight,live=new Set(),place=new Map();
+  var H=tableau.clientHeight,live=new Set(),place=new Map();setRoomy(H);
   state.cols.forEach(function(col,c){
     var o=offsets(col,H),rs=runStart(col),y=0,host=colEls[c];
     host.style.zIndex='';
-    host.style.setProperty('--fs',Math.max(8,Math.min(fs,(o.u-1)/1.2))+'px');
+    host.style.setProperty('--fs',Math.max(8,Math.min(fs,(o.u-0.5)/1.12))+'px');
     col.forEach(function(card,i){
       var el=cardEls.get(card.id)||makeCard(card);
       live.add(card.id);place.set(card.id,[c,i,card.up]);
@@ -1121,9 +1148,21 @@ function renderStats(){
   $('bUndo').disabled=!undo.length||state.won;$('bRedo').disabled=!redo.length||state.won;
   $('bHint').disabled=state.won;
 }
+/* nothing useful left to play: say so in a sheet with the ways out, rather than a message that fades */
+var stuckT=0;
+function stuck(none,delay,msg){
+  clearTimeout(stuckT);
+  stuckT=setTimeout(function(){
+    var cs=cur();if(!cs||cs.won||!sheet.hidden)return;
+    $('stuckTitle').textContent=none?'No moves left':'No helpful moves found';
+    $('stuckMsg').textContent=msg||(none?'There is nothing left to play. Undo a few moves and try another way, replay this deal from the start, or start a new game.':'Hint can\u2019t find a move that helps. Undo a few moves and try another way, replay this deal from the start, or start a new game.');
+    $('bStuckUndo').hidden=$('bUndo').disabled;$('bStuckReplay').hidden=(active==='spider'?state.seed:G.st.seed)===undefined;
+    $('stuckSheet').hidden=false;
+  },delay||0);
+}
 function toast(msg){
   toastEl.textContent=msg;toastEl.classList.add('on');
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on');},2200);
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on');},4000);
 }
 function shake(el){sfx('nope');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
 
@@ -1208,15 +1247,17 @@ function left28(st){var n=0;st.piles.p.forEach(function(c){if(c)n++;});return n;
 /* ---- geometry shared by the two column games ---- */
 function colGeo(W,H,cols,st,tabs){
   var g=W<520?4:10,cw=Math.min((W-(cols-1)*g)/cols,H/(3.3*1.4),120),ch=cw*1.4;
-  var x0=(W-(cols*cw+(cols-1)*g))/2,y1=ch+Math.max(10,g*1.6),fz=cornerSize(cw),offs={};
+  var x0=(W-(cols*cw+(cols-1)*g))/2,y1=ch+Math.max(10,g*1.6),fz=cornerSize(cw),offs={},worst=0;
   tabs.forEach(function(name){
     var p=st.piles[name],nd=0;p.forEach(function(c){if(!c.up)nd++;});
     var gaps=Math.max(0,p.length-nd-1),avail=H-y1-ch,d=Math.max(5,ch*0.13),u=Math.max(fz*1.3+3,ch*0.3);
     if(nd*d+gaps*u>avail&&gaps)u=Math.max(fz*1.05,(avail-nd*d)/gaps);
     if(nd*d+gaps*u>avail&&nd)d=Math.max(3,(avail-gaps*u)/nd);
     if(nd*d+gaps*u>avail&&gaps)u=Math.max(8,(avail-nd*d)/gaps);
-    offs[name]={d:d,u:u};
+    offs[name]={d:d,u:u};worst=Math.max(worst,nd*d+gaps*u+ch);
   });
+  var avail0=H-y1;
+  if(worst>ch&&worst<avail0*0.6){var k=Math.min(1.7,(avail0*0.6-ch)/(worst-ch));tabs.forEach(function(name){offs[name].u*=k;offs[name].d*=k;});}
   return {g:g,cw:cw,ch:ch,fs:fz,x0:x0,y1:y1,offs:offs,cols:cols,colX:function(i){return x0+i*(cw+g);}};
 }
 function tabY(geo,p,i,name){var o=geo.offs[name],y=geo.y1;for(var k=0;k<i;k++)y+=p[k].up?o.u:o.d;return y;}
@@ -1297,7 +1338,8 @@ RULES.klondike={
   won:function(st){return fcount(st)===52;},
   note:function(st){return fcount(st)+' of 52 cards home';},
   sources:homeSources,
-  hint:function(st){
+  hint:function(st){return klHint(st)||this.quickHint(st);},
+  quickHint:function(st){
     var P=st.piles,i,k,p,d,s;
     var srcs=['waste'].concat(TAB7);
     for(i=0;i<srcs.length;i++){p=P[srcs[i]];if(p.length)for(k=0;k<4;k++)if(fits(top(p),P['f'+k]))return {from:srcs[i],i:p.length-1,to:'f'+k};}
@@ -1465,7 +1507,11 @@ function fcSolve(st,maxNodes,maxMs){
   return {found:false,dead:true};       /* every line was tried: this position cannot be won */
 }
 function fcHint(st){
-  var k=gPosKey(st);if(G.plan&&G.plan.k===k)return G.plan.h;
+  var am=RULES.freecell.auto(st);if(am)return {from:am[0],i:am[1],to:am[2]};      /* a safe card is about to go home by itself: the search assumes it already has */
+  var k=gPosKey(st);
+  if(G.plan&&G.plan.k===k){      /* the remembered answer is only reused if it still fits: two layouts can share a key with their columns swapped */
+    var ph=G.plan.h;if(!ph||ph.dead||(st.piles[ph.from][ph.i]&&RULES.freecell.can(st,st.piles[ph.from].slice(ph.i),ph.from,ph.to)))return ph;
+  }
   var r=fcSolve(st,20000,450),h=null,P=st.piles;
   if(r.found){
     var m=r.move,from=m[0]>=8?'c'+(m[0]-8):'t'+m[0],i=m[0]>=8?0:m[1],to,card=P[from][i],f;
@@ -1475,6 +1521,217 @@ function fcHint(st){
   }
   G.plan={k:k,h:h||(r.dead?{dead:true}:null)};
   return G.plan.h;
+}
+
+/* ======== search-backed hints ========
+   Each game gets a short search from the position on the table. If it finds a way to win, Hint follows that line one step at a time for as long
+   as the player stays on it; if it runs out of time it follows the most promising line it saw; only then does it fall back to a rule of thumb.
+   The searches look at face-down cards, so a hint never walks into a hidden dead end. */
+var HMS=450;                                   /* time allowed for one search, in milliseconds */
+function hCode(c){return FCS.indexOf(c.s)*16+c.r;}
+function hRed(x){var s=x>>4;return s===1||s===2;}
+function bestFirst(root,o){
+  var t0=Date.now(),heap=[],seen=new Set(),nodes=0,best=null,bestSc=Infinity;
+  var push=function(n){var a=heap.length;heap.push(n);while(a>0){var q=(a-1)>>1;if(heap[q].pri<=n.pri)break;heap[a]=heap[q];a=q;}heap[a]=n;};
+  var pop=function(){var t=heap[0],last=heap.pop();if(heap.length){var a=0;for(;;){var c=2*a+1;if(c>=heap.length)break;if(c+1<heap.length&&heap[c+1].pri<heap[c].pri)c++;if(heap[c].pri>=last.pri)break;heap[a]=heap[c];a=c;}heap[a]=last;}return t;};
+  var add=function(s,par,mv){var k=o.key(s);if(seen.has(k))return;seen.add(k);s.k=k;s.p=par;s.m=mv;s.d=par?par.d+1:0;s.sc=o.score(s);s.pri=s.sc+o.wDepth*s.d;push(s);};
+  add(root,null,null);
+  while(heap.length){
+    if(nodes>=o.maxNodes||((nodes&31)===0&&Date.now()-t0>o.maxMs))return {found:false,node:(best&&bestSc<root.sc-0.5)?best:null};
+    var s=pop();nodes++;
+    if(o.goal(s))return {found:true,node:s.p?s:null};
+    if(s.p&&s.sc<bestSc){bestSc=s.sc;best=s;}
+    var ch=o.expand(s);for(var i=0;i<ch.length;i++)add(ch[i][0],s,ch[i][1]);
+  }
+  return {found:false,node:(best&&bestSc<root.sc-0.5)?best:null};
+}
+function hPath(node){var a=[];while(node&&node.p){a.push(node);node=node.p;}return a.reverse();}
+/* a plan is a list of steps, each tagged with the position it applies to; Hint keeps handing out steps while the table matches */
+var hPlans={};
+function planStep(tag,key){
+  var p=hPlans[tag];if(!p)return undefined;
+  if(p.none===key)return null;
+  for(var j=0;j<p.steps.length;j++)if(p.steps[j].k===key)return p.steps[j].h;
+  return undefined;
+}
+
+/* ---- Klondike ---- */
+function klEnc(st){
+  var P=st.piles,s={t:[],dn:[],f:[0,0,0,0],tal:[],w:P.waste.length,draw:st.x.draw},i;
+  for(i=0;i<7;i++){var p=P['t'+i],n=0;while(n<p.length&&!p[n].up)n++;s.t.push(p.map(hCode));s.dn.push(n);}
+  for(i=0;i<4;i++)if(P['f'+i].length)s.f[FCS.indexOf(top(P['f'+i]).s)]=top(P['f'+i]).r;
+  s.tal=P.waste.map(hCode).concat(P.stock.slice().reverse().map(hCode));
+  return s;
+}
+function klBase(s){return s.t.map(function(c,i){return String.fromCharCode(48+s.dn[i])+String.fromCharCode.apply(null,c);}).join('|')+'#'+String.fromCharCode.apply(null,s.tal)+'#'+s.f.join(',');}
+function klKey(s){return (s.kb||(s.kb=klBase(s)))+'#'+s.w;}
+function klNext(s,cur){var tn=s.tal.length;return cur<tn?Math.min(cur+s.draw,tn):0;}
+function klReach(s){
+  var out=[],cur=s.w,t=0,seen={};if(cur>0)out.push([cur,0]);seen[cur]=1;
+  for(var g=0;g<60;g++){cur=klNext(s,cur);t++;if(seen[cur])break;seen[cur]=1;if(cur>0)out.push([cur,t]);}
+  return out;
+}
+function klOnto(c,on){return (on&15)===(c&15)+1&&hRed(on)!==hRed(c);}
+function klCopy(s){return {t:s.t.map(function(x){return x.slice();}),dn:s.dn.slice(),f:s.f.slice(),tal:s.tal.slice(),w:s.w,draw:s.draw};}
+function klFlip(s,c){if(s.t[c].length>0&&s.dn[c]===s.t[c].length)s.dn[c]--;}
+function klTake(s,pos){s.tal.splice(pos-1,1);s.w=pos-1;}
+var KL={
+  wDepth:0.08,
+  key:klKey,
+  goal:function(s){var left=s.tal.length;for(var i=0;i<7;i++)left+=s.dn[i];return left===0;},
+  score:function(s){
+    var down=0,home=s.f[0]+s.f[1]+s.f[2]+s.f[3],blocked=0,c,j,i;
+    for(c=0;c<7;c++){down+=s.dn[c];var col=s.t[c];
+      for(j=0;j<s.dn[c];j++){var x=col[j];for(i=j+1;i<col.length;i++){var y=col[i];if((y>>4)===(x>>4)&&(y&15)<(x&15)){blocked++;break;}}}}
+    return 6*down+(52-home)+0.6*s.tal.length+2*blocked;
+  },
+  expand:function(s){
+    var out=[],c,d,t,x,i,r=klReach(s);
+    for(c=0;c<7;c++){var col=s.t[c];if(!col.length)continue;x=col[col.length-1];if(s.f[x>>4]!==(x&15)-1)continue;
+      t=klCopy(s);t.t[c].pop();t.f[x>>4]++;klFlip(t,c);out.push([t,[1,c]]);}
+    for(i=0;i<r.length;i++){x=s.tal[r[i][0]-1];
+      if(s.f[x>>4]===(x&15)-1){t=klCopy(s);klTake(t,r[i][0]);t.f[x>>4]++;out.push([t,[2,r[i][1],99,r[i][0]]]);}
+      for(d=0;d<7;d++){var dc=s.t[d];if(dc.length?!klOnto(x,dc[dc.length-1]):(x&15)!==13)continue;
+        t=klCopy(s);klTake(t,r[i][0]);t.t[d].push(x);out.push([t,[2,r[i][1],d,r[i][0]]]);if(!dc.length)break;}}
+    for(c=0;c<7;c++){var sc=s.t[c];if(!sc.length)continue;
+      for(var a=s.dn[c];a<sc.length;a++){x=sc[a];var whole=a===s.dn[c];
+        for(d=0;d<7;d++){if(d===c)continue;var dd=s.t[d];
+          if(dd.length){if(!klOnto(x,dd[dd.length-1]))continue;}
+          else if((x&15)!==13||!whole||!s.dn[c])continue;      /* a king run goes to an empty column only if it uncovers something */
+          t=klCopy(s);Array.prototype.push.apply(t.t[d],t.t[c].splice(a));klFlip(t,c);out.push([t,[3,c,a,d]]);}}}
+    return out;
+  }
+};
+function klSteps(path){
+  var steps=[];
+  path.forEach(function(n){
+    var p=n.p,m=n.m;
+    if(m[0]===1)steps.push({k:p.k,h:{from:'t'+m[1],i:p.t[m[1]].length-1,home:true}});
+    else if(m[0]===3)steps.push({k:p.k,h:{from:'t'+m[1],i:m[2],to:'t'+m[3]}});
+    else{
+      var cur=p.w,kb=p.kb||(p.kb=klBase(p));
+      for(var t=0;t<m[1];t++){steps.push({k:kb+'#'+cur,h:{stock:true}});cur=klNext(p,cur);}
+      steps.push({k:kb+'#'+cur,h:m[2]===99?{from:'waste',i:m[3]-1,home:true}:{from:'waste',i:m[3]-1,to:'t'+m[2]}});
+    }
+  });
+  return steps;
+}
+function klHint(st){
+  var root=klEnc(st),key=klKey(root),h=planStep('kl',key);
+  if(h===undefined){
+    root.kb=null;var r=bestFirst(root,{key:KL.key,goal:KL.goal,score:KL.score,expand:KL.expand,wDepth:KL.wDepth,maxNodes:40000,maxMs:HMS});
+    var steps=r.node?klSteps(hPath(r.node)):[];
+    hPlans.kl=steps.length?{steps:steps}:{steps:[],none:key};
+    h=steps.length?steps[0].h:null;
+  }
+  if(!h)return null;
+  if(h.stock)return {stock:true};
+  var P=st.piles,card=P[h.from][h.i],to=h.to,f;
+  if(!card)return null;
+  if(h.home){to=null;for(f=0;f<4&&!to;f++)if(fits(card,P['f'+f]))to='f'+f;}
+  return to&&RULES.klondike.can(st,P[h.from].slice(h.i),h.from,to)?{from:h.from,i:h.i,to:to}:null;
+}
+
+/* ---- Spider ---- */
+function spEnc(){
+  var s={c:[],dn:[],st:state.stock.length,done:state.done.length};
+  state.cols.forEach(function(col){var n=0;while(n<col.length&&!col[n].up)n++;s.c.push(col.map(hCode));s.dn.push(n);});
+  return s;
+}
+function spKey(s){return s.c.map(function(c,i){return String.fromCharCode(48+s.dn[i])+String.fromCharCode.apply(null,c);}).join('|')+'#'+s.st+'#'+s.done;}
+function spLink(a,b){return (a>>4)===(b>>4)&&(a&15)===(b&15)+1;}      /* b continues a's run: same suit, one lower */
+function spSettle(s){
+  for(var ch=true;ch;){ch=false;
+    for(var k=0;k<10;k++){var c=s.c[k],n=c.length;if(n&&s.dn[k]===n)s.dn[k]=n-1;
+      if(n-s.dn[k]>=13&&(c[n-1]&15)===1){var ok=true;for(var j=n-1;ok&&j>n-13;j--)if(!spLink(c[j-1],c[j]))ok=false;
+        if(ok){c.length=n-13;s.done++;ch=true;}}}}
+}
+function spHint(){
+  var n=state.n,W=n===1?[12,1,16,3,0.3]:n===2?[12,2,8,3,0.4]:[12,2,12,3,0.3],deck=state.stock.map(hCode);
+  var root=spEnc(),key=spKey(root),h=planStep('sp',key);
+  if(h!==undefined)return h;
+  var o={wDepth:W[4],maxNodes:60000,maxMs:HMS,key:spKey,
+    goal:function(s){return s.done===8;},
+    score:function(s){
+      var down=0,runs=0,empty=0;
+      for(var k=0;k<10;k++){var c=s.c[k],m=c.length;if(!m){empty++;continue;}down+=s.dn[k];for(var j=s.dn[k];j<m;j++)if(j===s.dn[k]||!spLink(c[j-1],c[j]))runs++;}
+      return W[0]*down+W[1]*runs+W[2]*(s.st/10)-W[3]*empty-40*s.done;
+    },
+    expand:function(s){
+      var out=[],total=0,empties=0,f,d,i,t,k;
+      for(k=0;k<10;k++){total+=s.c[k].length;if(!s.c[k].length)empties++;}
+      for(f=0;f<10;f++){var c=s.c[f],m=c.length;if(!m)continue;
+        var rs=m-1;while(rs>s.dn[f]&&spLink(c[rs-1],c[rs]))rs--;
+        for(i=rs;i<m;i++){var x=c[i],usedEmpty=false;
+          for(d=0;d<10;d++){if(d===f)continue;var dc=s.c[d];
+            if(dc.length){var y=dc[dc.length-1];if((y&15)!==(x&15)+1)continue;if(i>rs&&(y>>4)!==(x>>4))continue;}
+            else{if(i===0||usedEmpty)continue;usedEmpty=true;}
+            t={c:s.c.map(function(q){return q.slice();}),dn:s.dn.slice(),st:s.st,done:s.done};
+            Array.prototype.push.apply(t.c[d],t.c[f].splice(i));spSettle(t);out.push([t,[1,f,i,d]]);
+          }}}
+      if(s.st>0&&(empties===0||total<10)){
+        t={c:s.c.map(function(q){return q.slice();}),dn:s.dn.slice(),st:s.st-10,done:s.done};
+        for(k=0;k<10;k++)t.c[k].push(deck[s.st-1-k]);spSettle(t);out.push([t,[2]]);
+      }
+      return out;
+    }};
+  var r=bestFirst(root,o),steps=hPath(r.node).map(function(nd){return {k:nd.p.k,h:nd.m[0]===2?{deal:true}:{f:nd.m[1],i:nd.m[2],t:nd.m[3]}};});
+  hPlans.sp=steps.length?{steps:steps}:{steps:[],none:key};
+  return steps.length?steps[0].h:null;
+}
+
+/* ---- Pyramid and TriPeaks: small enough to search every line, so the answer is exact ---- */
+function pyHint(st){
+  var R=RULES.pyramid,P=st.piles,pm=0,pr=[],kid=[],i,tal=P.waste.concat(P.stock.slice().reverse()),n=tal.length,q=tal.map(function(c){return c.r;});
+  for(i=0;i<28;i++){if(P.p[i]){pm|=1<<i;pr[i]=P.p[i].r;}var kd=R.kids(i);kid[i]=kd?kd[0]:-1;}
+  var keyOf=function(pm,sm,b,r){var ids='',w=0;for(var j=0;j<n;j++)if(sm>>>j&1){ids+=tal[j].id+',';if(j<b)w++;}return st.seed+'/'+pm+'|'+ids+'|'+w+'|'+r;};
+  var full=n?(n===32?-1:((1<<n)-1)):0,key=keyOf(pm,full,P.waste.length,st.x.redeals),h=planStep('py',key);
+  if(h!==undefined)return h;
+  var seen=new Set(),nodes=0,t0=Date.now(),out=false,path=[];
+  var open=function(m,i){return kid[i]<0||(!(m>>>kid[i]&1)&&!(m>>>(kid[i]+1)&1));};
+  var dfs=function(pm,sm,b,r){
+    if(!pm)return true;
+    if(out||((++nodes&1023)===0&&Date.now()-t0>HMS*2.5)){out=true;return false;}
+    var top=-1,j,a,c;for(j=b-1;j>=0;j--)if(sm>>>j&1){top=j;break;}b=top+1;
+    var vk=(pm*128+b*4+r)+':'+sm;if(seen.has(vk))return false;seen.add(vk);
+    var op=[];for(j=27;j>=0;j--)if((pm>>>j&1)&&open(pm,j))op.push(j);
+    for(a=0;a<op.length;a++)if(pr[op[a]]===13){path.push([1,op[a],0,pm,sm,b,r]);if(dfs(pm&~(1<<op[a]),sm,b,r))return true;path.pop();}
+    if(top>=0&&q[top]===13){path.push([2,top,0,pm,sm,b,r]);if(dfs(pm,sm&~(1<<top),b,r))return true;path.pop();}
+    for(a=0;a<op.length;a++)for(c=a+1;c<op.length;c++)if(pr[op[a]]+pr[op[c]]===13){path.push([3,op[a],op[c],pm,sm,b,r]);if(dfs(pm&~(1<<op[a])&~(1<<op[c]),sm,b,r))return true;path.pop();}
+    if(top>=0)for(a=0;a<op.length;a++)if(pr[op[a]]+q[top]===13){path.push([4,op[a],top,pm,sm,b,r]);if(dfs(pm&~(1<<op[a]),sm&~(1<<top),b,r))return true;path.pop();}
+    var next=-1;for(j=b;j<n;j++)if(sm>>>j&1){next=j;break;}
+    if(next>=0){path.push([5,0,0,pm,sm,b,r]);if(dfs(pm,sm,next+1,r))return true;path.pop();}
+    else if(top>=0&&r>0){path.push([5,0,0,pm,sm,b,r]);if(dfs(pm,sm,0,r-1))return true;path.pop();}
+    return false;
+  };
+  var ok=dfs(pm,full,P.waste.length,st.x.redeals);
+  if(!ok){hPlans.py={steps:[],none:out?key:null,dead:out?null:key};return out?null:{dead:true};}
+  hPlans.py={steps:path.map(function(m){
+    var hh=m[0]===5?{stock:true}:m[0]===1?{ids:[P.p[m[1]].id]}:m[0]===2?{ids:[tal[m[1]].id]}:m[0]===3?{ids:[P.p[m[1]].id,P.p[m[2]].id]}:{ids:[P.p[m[1]].id,tal[m[2]].id]};
+    return {k:keyOf(m[3],m[4],m[5],m[6]),h:hh};
+  })};
+  return hPlans.py.steps[0].h;
+}
+function tpHint(st){
+  var R=RULES.tripeaks,P=st.piles,m0=0,pr=[],kid=[],i,stock=P.stock,n=stock.length;
+  for(i=0;i<28;i++){if(P.p[i]){m0|=1<<i;pr[i]=P.p[i].r;}kid[i]=R.kids(i);}
+  var keyOf=function(m,left,top){return st.seed+'/'+(m*1024+left*16+top);},vkOf=function(m,left,top){return m*1024+left*16+top;},key=keyOf(m0,n,top(P.waste).r),h=planStep('tp',key);
+  if(h!==undefined)return h;
+  var seen=new Set(),nodes=0,t0=Date.now(),out=false,path=[];
+  var near=function(a,b){var d=Math.abs(a-b);return d===1||d===12;};
+  var open=function(m,i){return !kid[i]||(!(m>>>kid[i][0]&1)&&!(m>>>kid[i][1]&1));};
+  var dfs=function(m,left,tp){
+    if(!m)return true;
+    if(out||((++nodes&1023)===0&&Date.now()-t0>HMS*2.5)){out=true;return false;}
+    var vk=vkOf(m,left,tp);if(seen.has(vk))return false;seen.add(vk);vk=st.seed+'/'+vk;
+    for(var j=27;j>=0;j--)if((m>>>j&1)&&open(m,j)&&near(pr[j],tp)){path.push([j,vk]);if(dfs(m&~(1<<j),left,pr[j]))return true;path.pop();}
+    if(left>0){path.push([-1,vk]);if(dfs(m,left-1,stock[left-1].r))return true;path.pop();}
+    return false;
+  };
+  var ok=dfs(m0,n,top(P.waste).r);
+  if(!ok){hPlans.tp={steps:[],none:out?key:null};return out?null:{dead:true};}
+  hPlans.tp={steps:path.map(function(s){return {k:s[1],h:s[0]<0?{stock:true}:{ids:[P.p[s[0]].id]}};})};
+  return hPlans.tp.steps[0].h;
 }
 
 /* ---------------- Pyramid ---------------- */
@@ -1531,7 +1788,8 @@ RULES.pyramid={
     var b=board.getBoundingClientRect(),P=st.piles;
     return [{rect:{left:b.left+geo.ox,top:b.top+geo.by,width:geo.cw},cards:P.stock.concat(P.waste,P.out)}];
   },
-  hint:function(st){
+  hint:function(st){var h=pyHint(st);return h||this.quickHint(st);},
+  quickHint:function(st){
     var P=st.piles,av=[],i,k;
     for(i=0;i<28;i++)if(this.open(st,i))av.push(P.p[i]);
     if(P.waste.length)av.push(top(P.waste));
@@ -1596,7 +1854,8 @@ RULES.tripeaks={
     var b=board.getBoundingClientRect(),P=st.piles;
     return [{rect:{left:b.left+geo.wx,top:b.top+geo.by,width:geo.cw},cards:P.stock.concat(P.waste)}];
   },
-  hint:function(st){
+  hint:function(st){var h=tpHint(st);return h||this.quickHint(st);},
+  quickHint:function(st){
     var P=st.piles,w=top(P.waste).r;
     for(var i=27;i>=0;i--)if(P.p[i]&&P.p[i].up&&this.open(st,i)&&this.near(P.p[i].r,w))return {ids:[P.p[i].id]};
     return P.stock.length?{stock:true}:null;
@@ -1674,7 +1933,7 @@ function gAutoStep(){
   var R=RULES[G.id],st=G.st;
   if(R.won(st)){gWin();return;}
   var m=R.auto?R.auto(st):null;
-  if(!m){if(R.tapOnly&&!R.hint(st))toast('No moves left. Undo or start a new game.');return;}
+  if(!m){if(R.tapOnly&&!R.quickHint(st))stuck(true,700);return;}
   G.auto=setTimeout(function(){
     if(G.st!==st)return;
     var c=st.piles[m[0]].splice(m[1]);Array.prototype.push.apply(st.piles[m[2]],c);
@@ -1734,8 +1993,11 @@ function gHint(){
   var R=RULES[G.id],st=G.st;if(!st||st.won)return;
   gClearHint();sfx('hint');
   var h=R.hint(st);
-  if(h&&h.dead){h=R.quickHint?R.quickHint(st):null;toast('This game can no longer be won from here. Undo a few moves, or replay the deal.');if(!h)return;}
-  if(!h){toast(R.tapOnly?'No moves left. Undo or start a new game.':'No helpful moves found. Try undo, or start a new game.');return;}
+  if(h&&h.dead){
+    if(R.tapOnly&&R.quickHint(st)){stuck(false,0,'This game can no longer be won from here, though there are still cards to play. Undo a few moves and try another way, replay this deal from the start, or start a new game.');return;}
+    stuck(!!R.tapOnly&&!R.quickHint(st),0,'This game can no longer be won from here. Undo a few moves and try another way, replay this deal from the start, or start a new game.');return;
+  }
+  if(!h){stuck(!!R.tapOnly);return;}
   var mark=function(pile,cls){
     var p=st.piles[pile],c=p.length?top(p):null,el=c?G.els.get(c.id):board.querySelector('.gslot[data-pile="'+pile+'"]');
     if(el)el.classList.add(cls);
@@ -1747,7 +2009,7 @@ function gHint(){
     mark(h.to,'hint-dest');
     G.lastHint={from:h.from,i:h.i,to:h.to,k:gPosKey(st)};      /* a tap on the hinted cards then goes where the hint pointed */
   }
-  G.hintT=setTimeout(gClearHint,1600);
+  G.hintT=setTimeout(gClearHint,2400);
 }
 function gClearHint(){
   clearTimeout(G.hintT);
@@ -1796,7 +2058,7 @@ function gRender(kind){
       paint(el,c,R.locked?R.locked(st,name,i):false);
       if(wasDown&&c.up&&kind!=='deal'&&!reduce)el._flip=true;
       el.classList.add('g');if(G.sel===c.id)el.classList.add('sel');
-      var off=geo.offs&&geo.offs[name],pf=off?Math.max(8,Math.min(geo.fs,(off.u-1)/1.2)):geo.fs;    /* tightly stacked columns get smaller corner text, so the rank is never cut in half */
+      var off=geo.offs&&geo.offs[name],pf=off?Math.max(8,Math.min(geo.fs,(off.u-0.5)/1.12)):geo.fs;    /* tightly stacked columns get smaller corner text, so the rank is never cut in half */
       if(pf<geo.fs)el.style.setProperty('--fs',pf+'px');else el.style.removeProperty('--fs');
       jobs.push([el,R.pos(geo,st,name,i,p),z++]);
     }
@@ -1909,6 +2171,11 @@ $('bRedo').addEventListener('click',doRedo);
 $('bHint').addEventListener('click',doHint);
 $('bNew').addEventListener('click',function(){openSheet(false);});
 $('bClose').addEventListener('click',function(){sheet.hidden=true;});
+$('bStuckClose').addEventListener('click',function(){$('stuckSheet').hidden=true;});
+$('stuckSheet').addEventListener('click',function(e){if(e.target===$('stuckSheet'))$('stuckSheet').hidden=true;});
+$('bStuckUndo').addEventListener('click',function(){$('stuckSheet').hidden=true;doUndo();});
+$('bStuckReplay').addEventListener('click',function(){$('stuckSheet').hidden=true;$('bReplay').click();});
+$('bStuckNew').addEventListener('click',function(){$('stuckSheet').hidden=true;openSheet(false);});
 $('bReplay').addEventListener('click',function(){
   sheet.hidden=true;
   if(active==='spider')newGame(state.n,{seed:state.seed,grade:state.grade});
@@ -2033,9 +2300,10 @@ document.addEventListener('keydown',function(e){
   if(k==='escape'&&!$('gamesSheet').hidden){$('gamesSheet').hidden=true;return;}
   if(k==='escape'&&!$('soundPop').hidden){closePop();return;}
   if(k==='escape'&&!$('themeSheet').hidden){$('themeSheet').hidden=true;return;}
+  if(k==='escape'&&!$('stuckSheet').hidden){$('stuckSheet').hidden=true;return;}
   if(k==='escape'&&!$('statsSheet').hidden){$('statsSheet').hidden=true;return;}
   if(k==='escape'&&!sheet.hidden&&!cur().won){sheet.hidden=true;return;}
-  if(!sheet.hidden||!$('statsSheet').hidden||!$('themeSheet').hidden||!$('gamesSheet').hidden)return;
+  if(!sheet.hidden||!$('statsSheet').hidden||!$('themeSheet').hidden||!$('gamesSheet').hidden||!$('stuckSheet').hidden)return;
   if((k==='z'&&e.shiftKey)||k==='y'||k==='r'){e.preventDefault();doRedo();}
   else if(k==='z'||k==='u'){e.preventDefault();doUndo();}
   else if(k==='h')doHint();
