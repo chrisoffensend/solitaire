@@ -70,13 +70,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 <style>
 .app{height:100%;max-width:1100px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;row-gap:4px}      /* if the numbers ever outgrow the row they drop to a second line instead of being cut off */
 .bar h1{margin:0;font:700 22px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--title)}
 .brand{display:flex;align-items:center;gap:10px}
 /* the header icons keep their size but take touches from a larger area around them */
 .brand button{position:relative}
 .brand button::after{content:"";position:absolute;left:-5px;right:-5px;top:-9px;bottom:-9px}
-@media (max-width:430px){.bar h1{display:none}.stats{gap:12px}}
+@media (max-width:540px){.bar h1{display:none}.stats{gap:12px}}
 @media (max-width:380px){.stats{gap:9px}.stats dt{font-size:10px;letter-spacing:.03em}}
 #bGames,#bStats{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
 #bSound{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
@@ -275,14 +275,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #bReset.holding{color:var(--text);border-color:rgba(214,48,49,.8)}
 #bReset.holding::before{transform:scaleX(1);transition:transform 3s linear}
 .setNote{margin:-4px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:700px){.bar h1{font-size:18px;letter-spacing:.08em}.stats{gap:10px}.brand{gap:7px}}
+@media (max-width:350px){.stats{gap:5px}.stats div{gap:2px}.stats dd{font-size:15px;min-width:0}.stats dt{font-size:8.5px;letter-spacing:0}}
 @media (min-width:700px) and (min-height:560px){.stats dt{font-size:13px}.stock .lbl{font-size:14px}.gnote{font-size:14px}.tiles dt{font-size:13px}.recent .pill{font-size:13px}.setNote{font-size:14px}.toast{font-size:16px;padding:10px 18px}.panel .themes .tag{font-size:13px}}
 @media (max-width:340px){.pile i{margin-left:-20px}.found{gap:2px}.slot{width:19px}.stock .lbl{font-size:11px}.stock .lbl b{display:none}}
 .panel .themes .tag{flex:none;font-size:12px;color:rgb(var(--hi-rgb));border:1px solid rgb(var(--hi-rgb));border-radius:99px;padding:2px 8px}
 .panel #games button[aria-pressed="true"]::after{content:none}
 /* narrow phones: these come last so they win over the base rules above */
 @media (max-width:380px){.bar{gap:6px}.brand{gap:5px}#bSound,#bStats{width:24px}.stats{gap:7px}.stats div{gap:3px}}
-@media (max-width:430px){.brand button::after{left:-2px;right:-2px;top:-10px;bottom:-10px}.upd{white-space:normal;gap:4px;padding:6px 6px 6px 10px;font-size:13px}.upd button{padding:8px 10px}.bar{gap:6px}.brand{gap:3px}#bGames,#bSound,#bStats{width:24px}#bTheme{width:20px;height:20px;margin:0 2px}.stats{gap:7px}.stats div{gap:3px}.stats dt{font-size:9.5px;letter-spacing:.02em}.stats dd{font-size:17px}}
-@media (max-width:430px){.found{gap:3px}.slot{width:21px;height:30px;font-size:15px}.stock{gap:6px;padding-left:0}.actions{gap:8px}.actions button{flex-basis:104px;padding:6px 6px;font-size:14px;white-space:nowrap}.actions button.ico{flex-basis:48px}}
+@media (max-width:540px){.brand button::after{left:-2px;right:-2px;top:-10px;bottom:-10px}.upd{white-space:normal;gap:4px;padding:6px 6px 6px 10px;font-size:13px}.upd button{padding:8px 10px}.bar{gap:6px}.brand{gap:3px}#bGames,#bSound,#bStats{width:24px}#bTheme{width:20px;height:20px;margin:0 2px}.stats{gap:7px}.stats div{gap:3px}.stats dt{font-size:9.5px;letter-spacing:.02em}.stats dd{font-size:17px}}
+@media (max-width:540px){.found{gap:3px}.slot{width:21px;height:30px;font-size:15px}.stock{gap:6px;padding-left:0}.actions{gap:8px}.actions button{flex-basis:104px;padding:6px 6px;font-size:14px;white-space:nowrap}.actions button.ico{flex-basis:48px}}
 </style>
 <div class="sheet" id="gamesSheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="gamesTitle">
@@ -849,16 +851,16 @@ function measure(){
   if(W>0)setRich(cw);
 }
 /* when the table is much taller than the cards need (a tablet held upright), open the columns out: one factor for every column, so they stay even */
-var roomy=1;
+var roomy=1,roomyD=1;
 function setRoomy(H){
-  roomy=1;var worst=0;
+  roomy=1;roomyD=1;if(tableau.clientWidth<700)return;var worst=0;
   state.cols.forEach(function(col){var o=offsets(col,H),nd=0;col.forEach(function(c){if(!c.up)nd++;});worst=Math.max(worst,nd*o.d+Math.max(0,col.length-nd-1)*o.u+ch);});
-  if(worst>ch&&worst<H*0.6)roomy=Math.min(1.7,(H*0.6-ch)/(worst-ch));
+  if(worst>ch&&worst<H*0.6){var k=(H*0.6-ch)/(worst-ch);roomy=Math.min(1.2,k);roomyD=Math.min(1.7,k);}
 }
 function offsets(col,H){
   var nd=0;col.forEach(function(c){if(!c.up)nd++;});
   var nu=col.length-nd,gaps=Math.max(0,nu-1);
-  var d=Math.max(5,ch*0.13)*roomy,u=Math.max(fs*1.3+3,ch*0.36)*roomy;
+  var d=Math.max(5,ch*0.13)*roomyD,u=Math.max(fs*1.3+3,ch*0.36)*roomy;
   var need=function(){return nd*d+gaps*u+ch;};
   if(need()>H&&gaps){u=Math.max(fs*1.12+2,Math.min(u,(H-ch-nd*d)/gaps));}
   if(need()>H&&nd){d=Math.max(3,(H-ch-gaps*u)/nd);}
@@ -1257,7 +1259,7 @@ function colGeo(W,H,cols,st,tabs){
     offs[name]={d:d,u:u};worst=Math.max(worst,nd*d+gaps*u+ch);
   });
   var avail0=H-y1;
-  if(worst>ch&&worst<avail0*0.6){var k=Math.min(1.7,(avail0*0.6-ch)/(worst-ch));tabs.forEach(function(name){offs[name].u*=k;offs[name].d*=k;});}
+  if(W>=700&&worst>ch&&worst<avail0*0.6){var k=(avail0*0.6-ch)/(worst-ch);tabs.forEach(function(name){offs[name].u*=Math.min(1.2,k);offs[name].d*=Math.min(1.7,k);});}      /* tablets only, and never so far that the suit mark below starts to peek out */
   return {g:g,cw:cw,ch:ch,fs:fz,x0:x0,y1:y1,offs:offs,cols:cols,colX:function(i){return x0+i*(cw+g);}};
 }
 function tabY(geo,p,i,name){var o=geo.offs[name],y=geo.y1;for(var k=0;k<i;k++)y+=p[k].up?o.u:o.d;return y;}
