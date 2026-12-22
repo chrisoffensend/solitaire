@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Solitaire">
 <meta name="theme-color" content="#1b5e34">
-<script>/* set the saved theme before the first paint, so the page and the status bar never start in the wrong colour */(function(){try{var c={classic:'#1b5e34',dusk:'#2a1f33',princeton:'#141210',hbs:'#6e0b23',ohio:'#353b3f'},t=localStorage.getItem('spider.theme.v1');if(c[t]){document.documentElement.setAttribute('data-skin',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',c[t]);}}catch(e){}})();</script>
+<script>/* set the saved theme before the first paint, so the page and the status bar never start in the wrong colour */(function(){try{var c={classic:'#1b5e34',dusk:'#2a1f33',princeton:'#141210',hbs:'#6e0b23',ohio:'#353b3f'},t=localStorage.getItem('spider.theme.v1');if(localStorage.getItem('spider.print.v1')==='1')document.documentElement.setAttribute('data-print','large');if(c[t]){document.documentElement.setAttribute('data-skin',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',c[t]);}}catch(e){}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -115,6 +115,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <div class="rail">
   <div class="found" id="found" aria-label="Completed runs"></div>
+  <span class="doneLbl" id="doneLbl"></span>
   <button class="stock" id="stock" type="button"></button>
 </div>
 
@@ -275,6 +276,32 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #bReset.holding{color:var(--text);border-color:rgba(214,48,49,.8)}
 #bReset.holding::before{transform:scaleX(1);transition:transform 3s linear}
 .setNote{margin:-4px 0 0;font-size:12.5px;color:var(--muted)}
+.doneLbl{display:none}
+/* ---- large print ---- */
+:root[data-print="large"] .card .top{padding:0 calc(var(--cw)*.05) 0;line-height:1.12;letter-spacing:-.04em}
+:root[data-print="large"] .card .top span:last-child{font-size:.58em;align-self:flex-start;margin-top:.24em;letter-spacing:0}
+:root[data-print="large"] .card .bot{display:none}
+:root[data-print="large"] .app:not(.big) .card .pip{font-size:calc(var(--cw)*.52);bottom:2%}
+:root[data-print="large"] .stats dd{font-size:26px}
+:root[data-print="large"] .stats dt{font-size:13px}
+:root[data-print="large"] #bGames,:root[data-print="large"] #bStats,:root[data-print="large"] #bSound{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.1)}
+:root[data-print="large"] #bGames svg,:root[data-print="large"] #bStats svg,:root[data-print="large"] #bSound svg{width:26px;height:26px}
+:root[data-print="large"] #bTheme{width:30px;height:30px;margin:0 7px}
+:root[data-print="large"] .brand{gap:6px}
+:root[data-print="large"] .stock .lbl,:root[data-print="large"] .stock .lbl b{font-size:16px}
+:root[data-print="large"] .gnote{font-size:16px}
+:root[data-print="large"] .toast{font-size:17px}
+:root[data-print="large"] .actions{gap:8px}
+:root[data-print="large"] .actions button{flex:1 1 0;min-height:56px;font-size:19px;border-radius:12px}
+:root[data-print="large"] .actions button.ico{flex:0 0 60px}
+:root[data-print="large"] .actions button.ico svg{width:26px;height:26px}
+@media (max-width:540px){
+  :root[data-print="large"] .stats{width:100%;justify-content:space-between;gap:10px}
+  :root[data-print="large"] .tableau,:root[data-print="large"] .board{margin-left:-13px;margin-right:-13px}
+  :root[data-print="large"] .found{display:none}
+  :root[data-print="large"] .doneLbl{display:block;font-size:16px;font-weight:600}
+}
+@media (max-height:500px){:root[data-print="large"] .actions button{min-height:44px}:root[data-print="large"] .stats dd{font-size:22px}:root[data-print="large"] #bGames,:root[data-print="large"] #bStats,:root[data-print="large"] #bSound{width:38px;height:38px}}
 @media (max-width:700px){.bar h1{font-size:18px;letter-spacing:.08em}.stats{gap:10px}.brand{gap:7px}}
 @media (max-width:350px){.stats{gap:5px}.stats div{gap:2px}.stats dd{font-size:15px;min-width:0}.stats dt{font-size:8.5px;letter-spacing:0}}
 @media (min-width:700px) and (min-height:560px){.stats dt{font-size:13px}.stock .lbl{font-size:14px}.gnote{font-size:14px}.tiles dt{font-size:13px}.recent .pill{font-size:13px}.setNote{font-size:14px}.toast{font-size:16px;padding:10px 18px}.panel .themes .tag{font-size:13px}}
@@ -311,6 +338,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <button type="button" data-suits="2"><span class="chip"><i style="color:#1d1b24">&#9824;&#xFE0E;</i><i style="color:#c5122f">&#9829;&#xFE0E;</i><i style="color:#c5122f">&#9830;&#xFE0E;</i><i style="color:#1d1b24">&#9827;&#xFE0E;</i></span>Two colors</button>
       <button type="button" data-suits="4"><span class="chip"><i style="color:#1d1b24">&#9824;&#xFE0E;</i><i style="color:#c5122f">&#9829;&#xFE0E;</i><i style="color:#1c5cc0">&#9830;&#xFE0E;</i><i style="color:#1a7a45">&#9827;&#xFE0E;</i></span>Four colors</button>
     </div>
+    <h3>Text size</h3>
+    <div class="tabs" id="printTabs">
+      <button type="button" data-print="0">Standard</button>
+      <button type="button" data-print="1">Large print</button>
+    </div>
+    <p class="setNote">Large print has bigger ranks, numbers and buttons, and always uses the simple card faces.</p>
     <h3>Card faces</h3>
     <div class="tabs" id="faceTabs">
       <button type="button" data-faces="simple">Simple</button>
@@ -665,8 +698,16 @@ function applyFaces(v){
   $('faceTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-faces')===faces));});
 }
 try{applyFaces(localStorage.getItem(FKEY));}catch(e){applyFaces('simple');}
+/* large print: bigger ranks that nearly fill each card, cards closer to the screen edges, and bigger numbers and buttons */
+var PKEY='spider.print.v1',large=false;
+function applyPrint(v){
+  large=v==='1';
+  if(large)document.documentElement.setAttribute('data-print','large');else document.documentElement.removeAttribute('data-print');
+  $('printTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-print')==='1')===large));});
+}
+try{applyPrint(localStorage.getItem(PKEY));}catch(e){applyPrint('0');}
 /* corner text: simple faces on large cards get a bigger rank and suit to fill the card */
-function cornerSize(w,min){return Math.max(min||11,Math.min(faces==='simple'&&w>=58?32:22,w*(faces==='simple'&&w>=58?0.3:0.4)));}
+function cornerSize(w,min){if(large)return Math.max(min||11,Math.min(40,w*0.64));return Math.max(min||11,Math.min(faces==='simple'&&w>=58?32:22,w*(faces==='simple'&&w>=58?0.3:0.4)));}
 
 /* ---------- stats: kept on this device, per suit count ---------- */
 var SKEY='spider.stats.v1',STATKEYS=[1,2,4,'k1','k3','fc','py','tp'],stats=loadStats(),statsTab=1,resetArmed=false;
@@ -843,7 +884,7 @@ function clearHint(){
 
 /* ---------- rendering ---------- */
 function measure(){
-  var W=tableau.clientWidth,gap=W<520?3:8;
+  var W=tableau.clientWidth,gap=W<520?(large?2:3):8;
   var H=tableau.clientHeight;
   cw=Math.min((W-9*gap)/10,Math.max(24,H*(H<300?0.3:0.36)/1.4));ch=cw*1.4;fs=cornerSize(cw);
   app.style.setProperty('--cw',cw+'px');app.style.setProperty('--ch',ch+'px');
@@ -887,7 +928,7 @@ function artInner(s,r){
   }
   return h;
 }
-function setRich(w){app.classList.toggle('rich',faces==='full'&&w>=58);app.classList.toggle('big',faces==='simple'&&w>=58);}
+function setRich(w){app.classList.toggle('rich',faces==='full'&&!large&&w>=58);app.classList.toggle('big',(faces==='simple'||large)&&w>=58);}      /* large print always uses the simple faces */
 function makeCard(card){
   var el=document.createElement('div');el.dataset.id=card.id;
   cardEls.set(card.id,el);return el;
@@ -1136,7 +1177,7 @@ function celebrate(open,sources,w0){
 function renderRail(){
   var h='';
   for(var i=0;i<8;i++){var s=flyingSlots[i]?null:state.done[i];h+=s?'<div class="slot full s-'+s+'">'+GLYPH[s]+'</div>':'<div class="slot"></div>';}
-  foundEl.innerHTML=h;
+  foundEl.innerHTML=h;$('doneLbl').textContent='Runs '+state.done.length+' of 8';
   var deals=state.stock.length/10,p='';
   for(i=0;i<deals;i++)p+='<i></i>';
   stockEl.innerHTML='<span class="lbl"><b>'+(deals?'Deal a row':'Stock empty')+'</b>'+(deals?deals+' left':'')+'</span><span class="pile'+(deals?'':' empty')+'">'+p+'</span>';
@@ -1248,7 +1289,7 @@ function left28(st){var n=0;st.piles.p.forEach(function(c){if(c)n++;});return n;
 
 /* ---- geometry shared by the two column games ---- */
 function colGeo(W,H,cols,st,tabs){
-  var g=W<520?4:10,cw=Math.min((W-(cols-1)*g)/cols,H/(3.3*1.4),120),ch=cw*1.4;
+  var g=W<520?(large?2:4):10,cw=Math.min((W-(cols-1)*g)/cols,H/(3.3*1.4),120),ch=cw*1.4;
   var x0=(W-(cols*cw+(cols-1)*g))/2,y1=ch+Math.max(10,g*1.6),fz=cornerSize(cw),offs={},worst=0;
   tabs.forEach(function(name){
     var p=st.piles[name],nd=0;p.forEach(function(c){if(!c.up)nd++;});
@@ -1752,7 +1793,7 @@ RULES.pyramid={
   kids:function(i){var r=this.row(i);if(r===6)return null;var k=i-r*(r+1)/2,b=(r+1)*(r+2)/2+k;return [b,b+1];},
   open:function(st,i){var p=st.piles.p;if(!p[i])return false;var kd=this.kids(i);return !kd||(!p[kd[0]]&&!p[kd[1]]);},
   geo:function(W,H,st){
-    var g=W<520?3:8,cw=Math.min((W-6*g)/7,(H-2*g-4)/5/1.4,120),ch=cw*1.4,y=4*ch+2*g,P=st.piles;
+    var g=W<520?(large?2:3):8,cw=Math.min((W-6*g)/7,(H-2*g-4)/5/1.4,120),ch=cw*1.4,y=4*ch+2*g,P=st.piles;
     var geo={g:g,cw:cw,ch:ch,fs:cornerSize(cw),W:W,by:y,sx:W/2-cw*1.5-g,wx:W/2-cw/2,ox:W/2+cw/2+g};
     geo.slots=[['stock',geo.sx,y,P.stock.length?'':(P.waste.length&&st.x.redeals?'↻':'')],['waste',geo.wx,y,''],['out',geo.ox,y,'']];
     geo.origin=[geo.sx,y];
@@ -2225,6 +2266,12 @@ $('bUpdLater').addEventListener('click',function(){$('updBar').hidden=true;});
 $('vol').addEventListener('input',function(){setVolume(+this.value,false);});
 $('vol').addEventListener('change',function(){setVolume(+this.value,true);if(snd.on)sfx('hint');});
 setVolume(volume,false);
+$('printTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-print]');if(!b)return;
+  applyPrint(b.getAttribute('data-print'));
+  try{localStorage.setItem(PKEY,large?'1':'0');}catch(err){}
+  if(active==='spider'){measure();render(false);}else gRender();
+});
 $('faceTabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-faces]');if(!b)return;
   applyFaces(b.getAttribute('data-faces'));
