@@ -1,6 +1,6 @@
 {
-  "name": "Solitaire",
-  "short_name": "Solitaire",
+  "name": "Solitaire & Sudoku",
+  "short_name": "Games",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
