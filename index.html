@@ -191,6 +191,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sc.bad{color:#c5122f;background:linear-gradient(rgba(197,18,47,.16),rgba(197,18,47,.16)),var(--face)}
 .sc.bad.sel{background:linear-gradient(rgba(var(--hi-rgb),.5),rgba(var(--hi-rgb),.5)),var(--face)}
 .sn{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:100%;place-items:center;font:600 calc(var(--sq)*.28)/1 var(--body);color:#55504a;padding:1px}
+.sn>*{line-height:1;min-height:0;overflow:hidden}
+.sn{overflow:hidden}
 .sn b{font-weight:800;color:#1d1b24;background:rgba(var(--hi-rgb),.55);border-radius:3px;padding:0 2px}
 #suGrid.won .sc{animation:suWon .7s ease-out both}
 @keyframes suWon{0%{background:var(--face)}40%{background:rgb(var(--hi-rgb))}100%{background:var(--face)}}
@@ -198,13 +200,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #sudoku.side #suSide{flex:0 1 360px;height:100%;justify-content:center}
 #suMsg{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:0 4px;display:flex;align-items:safe center;justify-content:center;text-align:center;font-size:15px;line-height:1.3;color:var(--muted)}
 #suMsg.on{color:var(--text);font-weight:600}
+#suMsg.more{align-items:flex-start;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:22px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #sudoku.side #suMsg{flex:0 1 auto;min-height:96px;font-size:16px}
 #suPad{flex:none;display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
 #suPad button{grid-column:span 2;height:var(--bh);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);cursor:pointer;padding:0;touch-action:manipulation}
 #suPad button:active{background:rgba(255,255,255,.18)}
 #suPad .sd b{font:700 calc(var(--bh)*.5)/1 var(--body)}
-#suPad .sd i{font:500 11px/1 var(--body);font-style:normal;color:var(--muted)}
+#suPad .sd i{font:500 12px/1 var(--body);font-style:normal;color:var(--muted)}
 #suPad .sd.done{opacity:.42}
+#sudoku.tight #suPad .sd i{display:none}
 #suPad .sd[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 #suPad .sd[aria-pressed="true"] i{color:inherit}
 #suErase span{font-size:12px;line-height:1}
@@ -217,10 +221,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #sudoku.side #suErase span{font-size:15px;font-weight:600}
 :root[data-print="large"] .sc{font-size:calc(var(--sq)*.74);font-weight:700}
 :root[data-print="large"] .sc.giv{font-weight:900}
-:root[data-print="large"] .sn{font-size:calc(var(--sq)*.31);font-weight:700}
+:root[data-print="large"] .sn{font-size:calc(var(--sq)*.3);font-weight:700}
 :root[data-print="large"] #suMsg{font-size:19px;line-height:1.25}
 :root[data-print="large"] #suPad .sd b{font-size:calc(var(--bh)*.56)}
-:root[data-print="large"] #suPad .sd i{font-size:13px}
+:root[data-print="large"] #suPad .sd i{font-size:15px}
 :root[data-print="large"] #suPad #suNotes,:root[data-print="large"] #sudoku.side #suErase span{font-size:18px}
 :root[data-print="large"] #suErase span{font-size:14px}
 @media (max-width:540px){:root[data-print="large"] #sudoku{margin-left:-11px;margin-right:-11px}}
@@ -2302,6 +2306,7 @@ var SU_UNITS=[],SU_OF=[],SU_PEERS=[],SU_BOXNAME=['top-left','top-middle','top-ri
 })();
 function suBits(m){var n=0;while(m){m&=m-1;n++;}return n;}
 function suDigits(m){var a=[];for(var d=1;d<=9;d++)if(m>>d&1)a.push(d);return a;}
+function suA(d){return (d===8?'an ':'a ')+d;}
 function suUnitName(k){return k<9?'row '+(k+1):k<18?'column '+(k-8):'the '+SU_BOXNAME[k-18]+' box';}
 /* candidates for every empty cell of a grid, as bit masks (bit d set = d is still possible) */
 function suCands(g){
@@ -2455,14 +2460,14 @@ function suStepText(st){
   if(st.t==='hp'||st.t==='ht')return 'In '+suUnitName(st.u)+', '+ds(st.m)+' can only go in '+(st.t==='hp'?'two':'three')+' cells, so those cells can hold nothing else.';
   if(st.t==='xw')return 'In '+suUnitName(st.u)+' and '+suUnitName(st.u2)+', '+st.d+' can only go in the same two '+(st.u<9?'columns':'rows')+', so '+st.d+' is ruled out in the rest of those '+(st.u<9?'columns':'rows')+'.';
   var nm=function(c){return 'row '+(Math.floor(c/9)+1)+' column '+(c%9+1);};
-  return 'Look at three cells that each hold only two numbers: '+nm(st.cells[0])+', '+nm(st.cells[1])+' and '+nm(st.cells[2])+'. Whichever number the first one takes, one of the other two becomes '+st.d+', so '+st.d+' is ruled out of any cell in line with both of them.';
+  return 'Three cells hold only two numbers each: '+nm(st.cells[0])+', '+nm(st.cells[1])+' and '+nm(st.cells[2])+'. Whichever number the first takes, one of the other two becomes '+st.d+', so '+st.d+' is ruled out where those two cross.';
 }
 function suHintText(h){
-  var why=h.u>=0&&!(h.naked&&!h.chain.length&&h.u<0)?'this is the only place a '+h.d+' can go in '+suUnitName(h.u):'every other number is already in this cell\u2019s row, column or box, so it must be '+h.d;
+  var why=h.u>=0&&!(h.naked&&!h.chain.length&&h.u<0)?'this is the only place '+suA(h.d)+' can go in '+suUnitName(h.u):'every other number is already in this cell\u2019s row, column or box, so it must be '+h.d;
   if(h.naked&&h.u<0)why='every other number is already in this cell\u2019s row, column or box, so it must be '+h.d;
   if(!h.chain.length)return why.charAt(0).toUpperCase()+why.slice(1)+'.';
-  var pre=h.chain.slice(0,2).map(suStepText).join(' ')+(h.chain.length>2?' A few more steps like that follow.':'');
-  return 'This one takes a harder step. '+pre+' After that, '+why+'.';
+  var more=h.chain.length-1;
+  return 'This one takes a harder step. '+suStepText(h.chain[0])+(more?' ('+(more===1?'One more step like that follows':more+' more steps like that follow')+'.)':'')+' After that, '+why+'.';
 }
 
 /* ---- Sudoku on the table ---- */
@@ -2487,18 +2492,16 @@ function suBuild(){
 }
 function suLayout(){
   var box=$('sudoku'),W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
-  var side=W>=H*1.2,sz,bh;
+  var msg=large?54:40,sw=Math.max(190,Math.min(380,W*0.32)),
+      bhS=Math.max(40,Math.min(large?74:64,(H-Math.min(W,760)-msg-24)/2)),
+      szStack=Math.min(W,760,H-(2*bhS+msg+24)),szSide=Math.min(H,W-sw-20),
+      side=szSide>=szStack*(W>H?0.9:1.02),sz=side?szSide:szStack,bh;
   box.classList.toggle('side',side);
-  if(side){var sw=Math.max(190,Math.min(380,W*0.32));sz=Math.min(H,W-sw-20);bh=Math.max(34,Math.min(large?78:68,(H-(large?100:80))/4-8));}
-  else{
-    var msg=large?54:40;
-    bh=Math.max(40,Math.min(large?74:64,(H-Math.min(W,760)-msg-24)/2));
-    sz=Math.min(W,760,H-(2*bh+msg+24));
-  }
+  if(side)bh=Math.max(40,Math.min(large?78:68,(H-(H<460?44:large?100:80))/4-8));else bh=bhS;
   sz=Math.max(162,Math.floor(sz/9)*9);
   $('suGrid').style.width=$('suGrid').style.height=sz+'px';
-  box.style.setProperty('--sq',(sz/9)+'px');box.style.setProperty('--bh',Math.floor(bh)+'px');
-  if(!side)$('suSide').style.width=Math.max(sz,Math.min(W,340))+'px';else $('suSide').style.width='';
+  box.style.setProperty('--sq',(sz/9)+'px');box.style.setProperty('--bh',Math.floor(bh)+'px');box.classList.toggle('tight',bh<(large?56:46));
+  $('suSide').style.width=side?'':Math.max(sz,Math.min(W,340))+'px';
 }
 /* cells to mark in red, by the Show mistakes setting */
 function suBad(){
@@ -2537,11 +2540,11 @@ function suRender(){
   $('suGrid').classList.toggle('won',!!st.won);
   var m=SU.msg;
   if(!m&&!st.won){
-    if(SU.arm)m=(SU.notes?'Tap cells to note a '+SU.arm:'Tap cells to place a '+SU.arm)+'. Tap '+SU.arm+' again when you are done.';
+    if(SU.arm)m=(SU.notes?'Tap cells to note '+suA(SU.arm):'Tap cells to place '+suA(SU.arm))+'. Tap '+SU.arm+' again when you are done.';
     else if(SU.notes)m='Notes are on: numbers go in small, as reminders.';
     else if(!(st.moves+st.undos+st.hints))m='Tap a cell, then a number. Or tap a number first, then the cells it goes in.';
   }
-  $('suMsg').textContent=m||'';$('suMsg').classList.toggle('on',!!SU.msg);
+  var mb=$('suMsg');mb.classList.remove('more');mb.textContent=m||'';mb.classList.toggle('on',!!SU.msg);mb.scrollTop=0;mb.classList.toggle('more',mb.scrollHeight>mb.clientHeight+2);
   suStats();
 }
 function suLeft(){var n=0,st=SU.st;for(var i=0;i<81;i++)if(!st.v[i])n++;return n;}
@@ -2557,16 +2560,16 @@ function suApply(ch,fwd){
   else for(k=ch.length-1;k>=0;k--){c=ch[k];st.v[c[0]]=c[1];st.n[c[0]]=c[2];}
 }
 /* put a number (or a note, or nothing) in a cell. Placing a number clears that number from the notes in its row, column and box. */
-function suSet(i,d,asNote){
+function suSet(i,d,asNote,keep){
   var st=SU.st;if(!st||st.won)return false;
   if(st.p[i]){sfx('nope');return false;}
   var ov=st.v[i],on=st.n[i],nv=ov,nn=on,ch;
   if(d===0){if(!ov&&!on)return false;nv=0;nn=0;}
   else if(asNote){if(ov){sfx('nope');return false;}nn=on^(1<<d);}
-  else{nv=ov===d?0:d;if(nv)nn=0;}
+  else{if(ov===d&&keep)return false;nv=ov===d?0:d;if(nv)nn=0;}
   ch=[[i,ov,on,nv,nn]];
   if(nv&&nv!==ov)SU_PEERS[i].forEach(function(x){if(!st.v[x]&&(st.n[x]>>nv&1))ch.push([x,0,st.n[x],0,st.n[x]&~(1<<nv)]);});
-  suApply(ch,true);SU.undo.push(ch);if(SU.undo.length>300)SU.undo.shift();SU.redo=[];st.moves++;
+  suApply(ch,true);SU.undo.push(ch);if(SU.undo.length>600)SU.undo.shift();SU.redo=[];st.moves++;
   SU.hint=null;SU.msg='';sfx(d===0?'undo':'place');
   if(!suLeft()){
     var ok=true;for(var k=0;k<81;k++)if(st.v[k]!==st.s[k]){ok=false;break;}
@@ -2586,7 +2589,7 @@ function suTap(i){
 }
 function suDigit(d){
   var st=SU.st;if(!st||st.won||!(d>=1&&d<=9))return;
-  if(SU.sel>=0&&!st.p[SU.sel]&&!SU.arm){suSet(SU.sel,d,SU.notes);return;}
+  if(SU.sel>=0&&!st.p[SU.sel]&&!SU.arm){suSet(SU.sel,d,SU.notes,true);return;}
   SU.arm=SU.arm===d?0:d;SU.sel=-1;SU.hint=null;SU.msg='';suRender();
 }
 function suErase(){
@@ -2620,24 +2623,24 @@ function suHint(){
     cells=SU_PEERS[c].filter(function(x){return st.v[x]===st.v[c];});
     if(cells.length){
       var k=-1;SU_OF[c].forEach(function(u){if(k<0&&SU_OF[cells[0]].indexOf(u)>=0)k=u;});
-      msg='This '+st.v[c]+' cannot stay: there is already a '+st.v[c]+' in '+suUnitName(k)+'.';
+      msg='This '+st.v[c]+' cannot stay: there is already '+suA(st.v[c])+' in '+suUnitName(k)+'.';
     }else msg='This '+st.v[c]+' is not right. Nothing clashes with it yet, but the puzzle cannot be finished with it here. Erase it and look again.';
   }else{
     var h=suHintFor(st.v);
-    if(h){c=h.c;cells=h.u>=0?SU_UNITS[h.u].filter(function(x){return x!==c;}):[];msg=suHintText(h);}
-    else{for(i=0;i<81;i++)if(!st.v[i]){c=i;break;}if(c<0)return;msg='Try this cell next: it holds a '+st.s[c]+'.';}
+    if(h){c=h.c;cells=h.chain.length&&h.chain[0].cells?h.chain[0].cells.filter(function(x){return x!==c;}):h.u>=0?SU_UNITS[h.u].filter(function(x){return x!==c;}):[];msg=suHintText(h);}
+    else{for(i=0;i<81;i++)if(!st.v[i]){c=i;break;}if(c<0)return;msg='Try this cell next: it holds '+suA(st.s[c])+'.';}
   }
   st.hints++;SU.arm=0;SU.sel=c;SU.hint={c:c,cells:cells};SU.msg=msg;sfx('hint');suRender();suSave();
 }
 function suWin(){
   var st=SU.st;st.won=true;SU.sel=-1;SU.arm=0;SU.hint=null;
   SU.msg='Solved in '+fmt(st.secs)+(st.hints?' with '+st.hints+(st.hints===1?' hint.':' hints.'):' without a hint.');
-  var best=recordGame(st,'su'+st.grade,true,0,st.moves,{txt:fmt(st.secs)+' \u00b7 '+(st.hints?st.hints+(st.hints===1?' hint':' hints'):'no hints')});
+  var best=recordGame(st,'su'+st.grade,true,0,st.moves,{txt:SU_GRADE[st.grade]+' \u00b7 '+fmt(st.secs)+' \u00b7 '+(st.hints?st.hints+(st.hints===1?' hint':' hints'):'no hints')});
   if(!st.hints){var m=stats.modes['su'+st.grade];if(m){m.clean=(m.clean||0)+1;saveStats();}}
   suRender();suSave();sfx('win');
   clearTimeout(SU.winT);SU.winT=setTimeout(function(){if(active==='sudoku'&&SU.st===st)openSheet(true,best);},reduce?500:1700);
 }
-function suLoss(){var st=SU.st;if(st&&!st.won){var l=suLeft();recordGame(st,'su'+st.grade,false,0,st.moves,{note:l+(l===1?' cell left':' cells left')});}}
+function suLoss(){var st=SU.st;if(st&&!st.won){var l=suLeft();recordGame(st,'su'+st.grade,false,0,st.moves+st.hints,{note:SU_GRADE[st.grade]+' \u00b7 '+l+(l===1?' cell left':' cells left')});}}
 function suGradeWant(){var g=1;try{g=Number(localStorage.getItem(gKey('sudoku','mode')));}catch(e){}return g>=1&&g<=4?g:1;}
 /* Sudoku keeps its own level, chosen on its New game sheet; grade is 1 easy to 4 expert */
 function suNew(pick,grade){
@@ -2655,7 +2658,7 @@ function suNew(pick,grade){
 }
 function suSave(){
   var st=SU.st;if(!st)return;
-  try{localStorage.setItem(gKey('sudoku','v1'),JSON.stringify({st:{seed:st.seed,grade:st.grade,v:st.v.join(''),n:st.n,moves:st.moves,undos:st.undos,hints:st.hints,secs:st.secs,won:st.won},undo:SU.undo.slice(-120)}));}catch(e){}
+  try{localStorage.setItem(gKey('sudoku','v1'),JSON.stringify({st:{seed:st.seed,grade:st.grade,v:st.v.join(''),n:st.n,moves:st.moves,undos:st.undos,hints:st.hints,secs:st.secs,won:st.won},undo:SU.undo.slice(-600)}));}catch(e){}
 }
 /* a saved puzzle is rebuilt from its seed, and only the player's own entries are taken from the save, after checking their shape */
 function suLoad(){
