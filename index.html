@@ -420,6 +420,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <button type="button" data-check="wrong">Wrong numbers</button>
     </div>
     <p class="setNote" id="suCheckNote"></p>
+    <h3>Sudoku: highlight matching numbers</h3>
+    <div class="tabs" id="suSameTabs">
+      <button type="button" data-same="0">Off</button>
+      <button type="button" data-same="1">On</button>
+    </div>
+    <p class="setNote">When on, choosing a number lights up every cell that already holds it.</p>
     <h3>Theme</h3>
     <div class="themes" id="themes"></div>
     <button type="button" id="bThemeClose" style="justify-content:center">Done</button>
@@ -2461,6 +2467,7 @@ function suHintText(h){
 /* ---- Sudoku on the table ---- */
 var SU={st:null,sel:-1,arm:0,notes:false,undo:[],redo:[],hint:null,msg:'',cells:[],built:false,winT:0};
 var SUKEY='spider.sucheck.v1',suCheck='off',SU_GRADE=['','Easy','Medium','Hard'];
+var SUHKEY='spider.susame.v1',suSame=false;try{suSame=localStorage.getItem(SUHKEY)==='1';}catch(e){}
 try{var suC0=localStorage.getItem(SUKEY);if(suC0==='clash'||suC0==='wrong')suCheck=suC0;}catch(e){}
 function suBuild(){
   if(SU.built)return;SU.built=true;
@@ -2501,7 +2508,7 @@ function suBad(){
 }
 function suRender(){
   var st=SU.st;if(!st)return;suBuild();suLayout();
-  var focus=SU.arm||(SU.sel>=0?st.v[SU.sel]:0),selU=SU.sel>=0?SU_OF[SU.sel]:null,i,d,cnt=[0,0,0,0,0,0,0,0,0,0],bad=suBad();
+  var focus=suSame?(SU.arm||(SU.sel>=0?st.v[SU.sel]:0)):0,selU=SU.sel>=0?SU_OF[SU.sel]:null,i,d,cnt=[0,0,0,0,0,0,0,0,0,0],bad=suBad();
   for(i=0;i<81;i++){
     var el=SU.cells[i],v=st.v[i],cls='sc',u=SU_OF[i];
     if(st.p[i])cls+=' giv';
@@ -2749,6 +2756,16 @@ setSuCheck(suCheck);
 $('suCheckTabs').addEventListener('click',function(e){
   var b=e.target.closest('button[data-check]');if(!b)return;
   setSuCheck(b.getAttribute('data-check'));try{localStorage.setItem(SUKEY,suCheck);}catch(err){}
+  if(active==='sudoku')suRender();
+});
+function setSuSame(v){
+  suSame=v==='1';
+  $('suSameTabs').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String((x.getAttribute('data-same')==='1')===suSame));});
+}
+setSuSame(suSame?'1':'0');
+$('suSameTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-same]');if(!b)return;
+  setSuSame(b.getAttribute('data-same'));try{localStorage.setItem(SUHKEY,suSame?'1':'0');}catch(err){}
   if(active==='sudoku')suRender();
 });
 $('printTabs').addEventListener('click',function(e){
